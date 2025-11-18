@@ -1,0 +1,92 @@
+name: Tests
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set test suite based on event type
+        id: set-test-suite
+        run: |
+          if [ -n "${{ env.TEST_SUITE }}" ]; then
+            echo "TEST_SUITE=${{ env.TEST_SUITE }}" >> $GITHUB_ENV
+          elif [ "${{ github.event_name }}" == "pull_request" ]; then
+            echo "TEST_SUITE=all" >> $GITHUB_ENV
+          else
+            echo "TEST_SUITE=fast" >> $GITHUB_ENV
+          fi
+          echo "Using TEST_SUITE=${TEST_SUITE}"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create .env file for Docker Compose
+        run: |
+          cat > .env << EOF
+          DB_HOST=postgres
+          DB_PORT=5432
+          DB_NAME=mangrove_db
+          DB_USER=postgres
+          DB_PASSWORD=postgres
+          TEST_DB_NAME=mangrove_test_db
+          OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ASSISTANT_ID=${{ secrets.OPENAI_ASSISTANT_ID }}
+          LOGGING_LEVEL=INFO
+          LOG_TO_FILE=false
+          LOG_TO_CLOUD=false
+          USER_STRATEGIES_DIRECTORY=examples/strategies
+          ENVIRONMENT=dev
+          EOF
+
+      - name: Start services with Docker Compose
+        run: |
+          docker compose build --build-arg ENVIRONMENT=dev
+          docker compose up -d
+
+      - name: Wait for services to be healthy
+        run: |
+          timeout 60 bash -c 'until docker compose ps | grep -q "healthy\|Up"; do sleep 2; done'
+          sleep 5
+
+      - name: Create test database
+        run: |
+          docker compose exec -T postgres psql -U postgres -c "CREATE DATABASE mangrove_test_db;"
+
+      - name: Initialize test database schema
+        run: |
+          docker compose exec -T postgres psql -U postgres -d mangrove_test_db -f /docker-entrypoint-initdb.d/01-schema.sql
+          docker compose exec -T postgres psql -U postgres -d mangrove_test_db -f /docker-entrypoint-initdb.d/02-vectordb.sql
+          docker compose exec -T postgres psql -U postgres -d mangrove_test_db -f /docker-entrypoint-initdb.d/03-seed-signals.sql
+
+      - name: Run tests inside Docker container
+        run: |
+          docker compose exec -T \
+            -e DB_HOST=postgres \
+            -e DB_PORT=5432 \
+            -e DB_NAME=mangrove_db \
+            -e DB_USER=postgres \
+            -e DB_PASSWORD=postgres \
+            -e TEST_DB_NAME=mangrove_test_db \
+            -e TEST_SUITE=${{ env.TEST_SUITE }} \
+            -e OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }} \
+            -e OPENAI_ASSISTANT_ID=${{ secrets.OPENAI_ASSISTANT_ID }} \
+            -e LOGGING_LEVEL=INFO \
+            -e LOG_TO_FILE=false \
+            -e LOG_TO_CLOUD=false \
+            -e USER_STRATEGIES_DIRECTORY=examples/strategies \
+            mangrove-app pytest tests/ -v --test-suite=${{ env.TEST_SUITE }}
+      
+      - name: Stop services
+        if: always()
+        run: |
+          docker compose down
+

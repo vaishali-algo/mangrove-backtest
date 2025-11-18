@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: ${DB_NAME:-mangrove_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_HOST_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/mangrove_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./scripts/setup_vectordb.sql:/docker-entrypoint-initdb.d/02-vectordb.sql
+      - ./scripts/seed_signals.sql:/docker-entrypoint-initdb.d/03-seed-signals.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mangrove-app:
+    build:
+      context: .
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-dev}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env
+    environment:
+      USER_STRATEGIES_DIRECTORY: /app/examples/strategies
+      CONTEXT_DIR_PATH: /app/src/MangroveApp/domains/ai_copilot/context
+      PROMPTS_DIR_PATH: /app/src/MangroveApp/domains/ai_copilot/prompts
+      AGENTIC_DIR_PATH: /app/src/MangroveApp/domains/ai_copilot/agentic
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./examples/strategies:/app/examples/strategies
+      - ./tests:/app/tests
+      - ./src/MangroveApp/domains/ai_copilot/context:/app/src/MangroveApp/domains/ai_copilot/context:ro
+      - ./src/MangroveApp/domains/ai_copilot/prompts:/app/src/MangroveApp/domains/ai_copilot/prompts:ro
+      - ./src/MangroveApp/domains/ai_copilot/agentic:/app/src/MangroveApp/domains/ai_copilot/agentic:ro
+      - ./src/MangroveApp/domains/indicators:/app/src/MangroveApp/domains/indicators:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  postgres_data:
+

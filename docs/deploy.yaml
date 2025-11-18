@@ -1,0 +1,190 @@
+name: Deploy Mangrove to GCP
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: us-central1
+
+jobs:
+  pr-build:
+    name: Build (PR to main only)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build backend (no push)
+        run: |
+          docker build -f Dockerfile.backend -t local/mangrove-backend:$GITHUB_SHA .
+
+      - name: Build frontend (no push)
+        run: |
+          docker build -f Dockerfile.frontend \
+            --build-arg HOST=https://placeholder-backend-url.com \
+            --build-arg API_BASE_ROUTE=/api/v1/ \
+            -t local/mangrove-frontend:$GITHUB_SHA .
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker
+        run: |
+          gcloud auth configure-docker us-central1-docker.pkg.dev
+          gcloud auth print-access-token | docker login -u oauth2accesstoken --password-stdin us-central1-docker.pkg.dev
+
+      - name: Build and push backend
+        run: |
+          docker build -f Dockerfile.backend -t us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-backend:$GITHUB_SHA .
+          docker push us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-backend:$GITHUB_SHA
+
+      - name: Deploy backend to Cloud Run
+        run: |
+          gcloud run deploy mangrove-backend \
+            --image us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-backend:$GITHUB_SHA \
+            --platform managed \
+            --region $REGION \
+            --allow-unauthenticated \
+            --service-account github-actions-deploy@$PROJECT_ID.iam.gserviceaccount.com \
+            --add-cloudsql-instances $PROJECT_ID:$REGION:mangrove-ai-db \
+            --set-env-vars GCP_PROJECT=$PROJECT_ID,GCP_SECRET_OPENAI_API_KEY=openai_key,SERVER=0.0.0.0,HOST=0.0.0.0,API_BASE_ROUTE=/api/v1/,USE_DATABASE=true,DB_HOST=/cloudsql/$PROJECT_ID:$REGION:mangrove-ai-db,DB_NAME=mangrove_db,DB_USER=mangrove_user \
+            --update-secrets DB_PASSWORD=mangrove-db-password:latest \
+            --memory 2Gi \
+            --cpu 2 \
+            --concurrency 50 \
+            --max-instances 10
+
+      - name: Get backend URL
+        id: backend-url
+        run: |
+          BACKEND_URL=$(gcloud run services describe mangrove-backend --region=$REGION --format='value(status.url)')
+          echo "url=$BACKEND_URL" >> $GITHUB_OUTPUT
+          echo "Backend URL: $BACKEND_URL"
+
+      - name: Build and push frontend
+        run: |
+          docker build -f Dockerfile.frontend \
+            --build-arg HOST=${{ steps.backend-url.outputs.url }} \
+            --build-arg API_BASE_ROUTE=/api/v1/ \
+            -t us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-frontend:$GITHUB_SHA .
+          docker push us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-frontend:$GITHUB_SHA
+
+      - name: Deploy frontend
+        run: |
+          gcloud run deploy mangrove-frontend \
+            --image us-central1-docker.pkg.dev/$PROJECT_ID/supply-chain-repo/mangrove-frontend:$GITHUB_SHA \
+            --platform managed \
+            --region $REGION \
+            --allow-unauthenticated \
+            --set-env-vars HOST=${{ steps.backend-url.outputs.url }},API_BASE_ROUTE=/api/v1/ \
+            --memory 1Gi \
+            --cpu 1 \
+            --concurrency 50 \
+            --max-instances 5
+
+      - name: Health check services
+        run: |
+          echo "Waiting for services to be ready..."
+          sleep 30
+          
+          # Get service URLs
+          BACKEND_URL=$(gcloud run services describe mangrove-backend --region=$REGION --format='value(status.url)')
+          FRONTEND_URL=$(gcloud run services describe mangrove-frontend --region=$REGION --format='value(status.url)')
+          
+          # Check backend is deployed and running
+          echo "Checking backend service..."
+          BACKEND_STATUS=$(gcloud run services describe mangrove-backend --region=$REGION --format='value(status.conditions[0].status)')
+          if [ "$BACKEND_STATUS" != "True" ]; then
+            echo "Backend service not ready: $BACKEND_STATUS"
+            exit 1
+          fi
+          echo "✓ Backend service is ready"
+          
+          # Check frontend is deployed and running  
+          echo "Checking frontend service..."
+          FRONTEND_STATUS=$(gcloud run services describe mangrove-frontend --region=$REGION --format='value(status.conditions[0].status)')
+          if [ "$FRONTEND_STATUS" != "True" ]; then
+            echo "Frontend service not ready: $FRONTEND_STATUS"
+            exit 1
+          fi
+          echo "✓ Frontend service is ready"
+          
+          echo ""
+          echo "All services are healthy and deployed!"
+          echo "Service URLs:"
+          echo "  Backend:  $BACKEND_URL"
+          echo "  Frontend: $FRONTEND_URL"
+
+
+
+
+
+Updated Deploy Workflow
+Changes made to backend deployment:
+Added Cloud SQL connection:
+--add-cloudsql-instances $PROJECT_ID:$REGION:mangrove-ai-db
+Changed database setting:
+USE_DATABASE=false → USE_DATABASE=true
+Added database environment variables:
+DB_HOST=/cloudsql/$PROJECT_ID:$REGION:mangrove-ai-db
+DB_NAME=mangrove_db
+DB_USER=mangrove_user
+Added database password secret:
+--update-secrets DB_PASSWORD=mangrove-db-password:latest
+Configuration details:
+Instance: mangrove-ai-db (in us-central1)
+Database: mangrove_db (create this later)
+User: mangrove_user (create this later)
+Password Secret: mangrove-db-password (create this in Secret Manager when you set up the database)
+After you create the database and user, add the password to Secret Manager:
+echo -n "your-db-password" | gcloud secrets create mangrove-db-password --data-file=-
+The deploy workflow is ready to use once the database is set up.
+
+
+
+es, it deploys to Cloud Run. Here's what happens:
+Deployment flow
+On push to main or dev branches (or manual workflow_dispatch):
+Builds backend and frontend Docker images
+Pushes images to Artifact Registry (supply-chain-repo in us-central1)
+Deploys mangrove-backend to Cloud Run
+Deploys mangrove-frontend to Cloud Run
+Runs health checks to verify both services are running
+On PRs to main:
+Only builds images (doesn't push or deploy) to validate the build
+Prerequisites before deploying
+Cloud SQL instance ready: mangrove-ai-db — in progress
+Database created: mangrove_db — create later
+Database user created: mangrove_user — create later
+Password secret: mangrove-db-password in Secret Manager — create when you set up the database
+GitHub secrets: already configured (GCP_PROJECT_ID, GCP_SA_KEY)
+Once you create the database and add the password secret, you can:
+Push to main/dev, or
+Go to GitHub Actions → "Deploy Mangrove to GCP" → "Run workflow"
+It will deploy both services to Cloud Run and give you URLs for each service.
+The workflow is ready to deploy; ensure the database is set up before the first deployment.

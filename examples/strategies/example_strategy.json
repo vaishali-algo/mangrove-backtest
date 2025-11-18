@@ -1,0 +1,33 @@
+{
+  "name": "sma_cross",
+  "asset": "BTC",
+  "entry": [
+    {
+      "type": "sma_cross_entry",
+      "timeframe": "1HR",
+      "params": {
+        "fast": 18,
+        "slow": 48
+      }
+    },
+    {
+      "type": "is_above_sma",
+      "timeframe": "1D",
+      "params": {
+        "period": 20
+      }
+    }
+  ],
+  "exit": [
+    {
+      "type": "sma_cross_exit",
+      "timeframe": "1HR",
+      "params": {
+        "fast": 18,
+        "slow": 48
+      }
+    }
+  ],
+  "stop_loss_pct": 0.05,
+  "reward_factor": 1
+}

@@ -1,0 +1,25 @@
+{
+  "data_files": {
+    "hourly": "/Users/darrahts/Library/CloudStorage/OneDrive-mangrovetechnologies.ai/MangroveTechnologies/engineering/MangroveApp/data/btc_coinbase_2020-01-01-00_2025-04-26-23_1HRS.csv",
+    "daily": "/Users/darrahts/Library/CloudStorage/OneDrive-mangrovetechnologies.ai/MangroveTechnologies/engineering/MangroveApp/data/btc_coinbase_2020-01-01-00_2025-04-26-23_1D.csv"
+  },
+  "asset": "btc",
+  "interval": "1HRS",
+  "exchange": "coinbase",
+  "initial_balance": 1000000,
+  "min_balance_threshold": 0.1,
+  "min_trade_amount": 1000,
+  "max_open_positions": 1000,
+  "max_trades_per_day": 10000,
+  "max_risk_per_trade": 0.01,
+  "max_units_per_trade": 100000,
+  "max_trade_amount": 100000,
+  "volatility_window": 24,
+  "target_volatility": 0.02,
+  "volatility_mode": "stddev",
+  "enable_volatility_adjustment": false,
+  "max_hold_time_hours": null,
+  "cooldown_bars": 24,
+  "daily_momentum_limit": 3,
+  "weekly_momentum_limit": 3
+}

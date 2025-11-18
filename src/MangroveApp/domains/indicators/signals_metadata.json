@@ -1,0 +1,65 @@
+{
+  "is_above_sma": {
+    "rule_name": "is_above_sma",
+    "description": "Check if current price is above Simple Moving Average",
+    "content": "Signal: Is Above SMA\n\nDescription: Check if current price is above Simple Moving Average.\n\nParameters:\n- period (int): SMA period in bars. Range: 1-1000. Description: SMA period in bars\n\nRequirements:\n- Input: Close price data required\n- Minimum history: 1 bar needed to calculate SMA\n- Data: OHLC candle data with Close prices\n\nBehavior:\n- Returns True if current Close price is above SMA value\n- Used as filter or confirmation signal in strategies\n- Can combine with crossover signals for entry/exit confirmation\n\nIntegration:\n- Generated in plan_signals state to identify required indicators\n- Validated in signal_validation state\n- Used in generate_signal state to create trading signal functions\n- Subject to strategy_validation_spec checks before deployment\n\nRelated Signals:\n- sma_cross_entry: Entry signal using SMA crossover\n- sma_cross_exit: Exit signal using SMA crossover\n\nSignal Specification:\n- From: signals_metadata.json\n- Type: Requires Close column\n- Min history: 1 bar",
+    "requires": ["Close"],
+    "min_history": 1,
+    "params": {
+      "period": {
+        "type": "int",
+        "description": "SMA period in bars",
+        "min": 1,
+        "max": 1000,
+        "optional": false
+      }
+    }
+  },
+  "sma_cross_entry": {
+    "rule_name": "sma_cross_entry",
+    "description": "Detect when fast SMA crosses above slow SMA (bullish entry signal)",
+    "content": "Signal: SMA Cross Entry\n\nDescription: Detect when fast SMA crosses above slow SMA (bullish entry signal). This is a classic trend-following entry trigger used to identify momentum shifts in directional strategies.\n\nParameters:\n- fast (int, range 1-500): Fast SMA period in bars. Typical values: 10-50. Lower values = more responsive to price changes.\n- slow (int, range 1-1000): Slow SMA period in bars. Typical values: 20-200. Higher values = smoother, less whipsaws.\n\nRequirements:\n- Input: Close price data required\n- Minimum history: 2 bars needed to calculate both SMAs\n- Data: OHLC candle data with Close prices\n\nBehavior:\n- Returns True when fast SMA value crosses ABOVE slow SMA value\n- Used as entry signal in trend-following strategies\n- Pairs with sma_cross_exit for complete entry/exit pair\n\nIntegration:\n- Generated in plan_signals state to identify required indicators\n- Validated in signal_validation state\n- Used in generate_signal state to create trading signal functions\n- Subject to strategy_validation_spec checks before deployment\n- Backtest performance thresholds defined in threshold_spec\n\nRelated Signals:\n- sma_cross_exit: Paired exit signal (fast SMA crosses BELOW slow SMA)\n- is_above_sma: Supporting filter signal\n\nSignal Specification:\n- From: signals_metadata.json\n- Type: Requires Close column\n- Min history: 2 bars",
+    "requires": ["Close"],
+    "min_history": 2,
+    "params": {
+      "fast": {
+        "type": "int",
+        "description": "Fast SMA period in bars",
+        "min": 1,
+        "max": 500,
+        "optional": false
+      },
+      "slow": {
+        "type": "int",
+        "description": "Slow SMA period in bars",
+        "min": 1,
+        "max": 1000,
+        "optional": false
+      }
+    }
+  },
+  "sma_cross_exit": {
+    "rule_name": "sma_cross_exit",
+    "description": "Detect when fast SMA crosses below slow SMA (bearish exit signal)",
+    "content": "Signal: SMA Cross Exit\n\nDescription: Detect when fast SMA crosses below slow SMA (bearish exit signal). This is a classic trend-following exit trigger used to identify momentum shifts in directional strategies.\n\nParameters:\n- fast (int, range 1-500): Fast SMA period in bars. Typical values: 10-50. Lower values = more responsive to price changes.\n- slow (int, range 1-1000): Slow SMA period in bars. Typical values: 20-200. Higher values = smoother, less whipsaws.\n\nRequirements:\n- Input: Close price data required\n- Minimum history: 2 bars needed to calculate both SMAs\n- Data: OHLC candle data with Close prices\n\nBehavior:\n- Returns True when fast SMA value crosses BELOW slow SMA value\n- Used as exit signal in trend-following strategies\n- Pairs with sma_cross_entry for complete entry/exit pair\n\nIntegration:\n- Generated in plan_signals state to identify required indicators\n- Validated in signal_validation state\n- Used in generate_signal state to create trading signal functions\n- Subject to strategy_validation_spec checks before deployment\n- Backtest performance thresholds defined in threshold_spec\n\nRelated Signals:\n- sma_cross_entry: Paired entry signal (fast SMA crosses ABOVE slow SMA)\n- is_above_sma: Supporting filter signal\n\nSignal Specification:\n- From: signals_metadata.json\n- Type: Requires Close column\n- Min history: 2 bars",
+    "requires": ["Close"],
+    "min_history": 2,
+    "params": {
+      "fast": {
+        "type": "int",
+        "description": "Fast SMA period in bars",
+        "min": 1,
+        "max": 500,
+        "optional": false
+      },
+      "slow": {
+        "type": "int",
+        "description": "Slow SMA period in bars",
+        "min": 1,
+        "max": 1000,
+        "optional": false
+      }
+    }
+  }
+}
+

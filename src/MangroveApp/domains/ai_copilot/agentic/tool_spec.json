@@ -1,0 +1,158 @@
+{
+  "title": "Backtest Tool Specification",
+  "version": "1.0",
+
+  "tools": [
+    { "type": "code_interpreter" },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_reference_context",
+        "description": "Return the authoritative reference context text (indicators, rule functions, templates).",
+        "parameters": {
+          "type": "object",
+          "properties": { "context_id": { "type": "string" } },
+          "required": ["context_id"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "validate_json_strategy",
+        "description": "Validate JSON config against Mangrove's official JSON schema.",
+        "parameters": {
+          "type": "object",
+          "properties": { "strategy_json": { "type": "string" } },
+          "required": ["strategy_json"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "lint_and_import_python",
+        "description": "Static check + import test for generated Python file.",
+        "parameters": {
+          "type": "object",
+          "properties": { "python_code": { "type": "string" } },
+          "required": ["python_code"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "signal_validation",
+        "description": "Run a minimal test (50–200 bars) to confirm signals produce entries/exits without runtime errors.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "python_code": { "type": "string" },
+            "strategy_json": { "type": "string" },
+            "asset": { "type": "string" },
+            "timeframe": { "$ref": "../context/strategy_schema.json#/$defs/timeframe" },
+            "lookback_bars": { "type": "integer", "minimum": 50, "maximum": 200 }
+          },
+          "required": ["python_code", "strategy_json", "asset", "timeframe"],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "write_artifacts",
+        "description": "Persist strategy artifacts at a given stage.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "stage": { "type": "string", "enum": ["temp", "final"] },
+            "filename": { "type": "string" },
+            "contents": { "type": "string" },
+            "filetype": { "type": "string" }
+          },
+          "required": ["stage", "filename", "contents", "filetype"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+
+  "assistant_to_backend": {
+    "request_signal_validation_schema": {
+    "type": "object",
+    "required": ["state", "signal_validation_request"],
+    "properties": {
+      "state": { "const": "signal_validation" },
+      "signal_validation_request": {
+        "type": "object",
+        "required": ["asset", "timeframe", "lookback_bars", "python_code", "strategy_json"],
+        "properties": {
+          "asset": { "type": "string" },
+          "timeframe": { "$ref": "../context/strategy_schema.json#/$defs/timeframe" },
+          "lookback_bars": { "type": "integer", "minimum": 50, "maximum": 500 },
+          "python_code": { "type": "string" },
+          "strategy_json": { "type": "string" }
+          }
+        }
+      }
+    },
+    "request_backtest_schema": {
+      "type": "object",
+      "required": ["state", "backtest_request"],
+      "properties": {
+        "state": { "const": "request_backtest" },
+        "backtest_request": {
+          "type": "object",
+          "required": ["asset", "timeframes", "lookback_days", "initial_equity", "slippage_bps", "fees_bps", "stop_loss_pct", "reward_factor", "entry_rules", "exit_rules"],
+          "properties": {
+            "asset": { "type": "string" },
+            "timeframes": {
+              "type": "array",
+              "items": { "$ref": "../context/strategy_schema.json#/$defs/timeframe" },
+              "minItems": 1
+            },
+            "lookback_days": { "type": "integer", "minimum": 7 },
+            "initial_equity": { "type": "number", "minimum": 1000 },
+            "slippage_bps": { "type": "number", "minimum": 0.001 },
+            "fees_bps": { "type": "number", "minimum": 0.001 },
+            "stop_loss_pct": { "type": "number", "maximum": 0.5 },
+            "reward_factor": { "type": "number", "minimum": 0.6 },
+            "entry_rules": { "type": "array", "items": { "type": "object" } },
+            "exit_rules": { "type": "array", "items": { "type": "object" } }
+          }
+        }
+      }
+    },
+    "backend_instructions": [
+      { "call": "get_data(asset, timeframes, lookback_days)", "returns": "Dict[timeframe -> pd.DataFrame]" },
+      { "call": "run_backtest(data, strategy_config, stop_loss_pct, reward_factor, initial_equity, slippage_bps, fees_bps)", "returns": "metrics dict (see schema)" }
+    ]
+  },
+
+  "backend_to_assistant": {
+    "backtest_results_schema": {
+      "type": "object",
+      "required": ["state", "metrics"],
+      "properties": {
+        "state": { "const": "backtest_results" },
+        "metrics": {
+          "type": "object",
+          "required": ["sortino", "sharpe", "calmar", "irr", "max_drawdown", "win_rate"],
+          "properties": {
+            "sortino": { "type": "number" },
+            "sharpe": { "type": "number" },
+            "calmar": { "type": "number" },
+            "irr": { "type": "number" },
+            "max_drawdown": { "type": "number" },
+            "win_rate": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}

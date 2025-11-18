@@ -1,0 +1,260 @@
+{
+  "title": "State-Specific Prompts and Instructions",
+  "version": "1.0",
+  "description": "Per-state context and instructions for the AI Copilot. Each state entry contains the specific task, output format, and key constraints for that workflow state.",
+
+  "states": {
+    "collect_user_input": {
+      "purpose": "Collect user input, answer questions, or requests for information. Resolve ambiguities about rules, params, required columns, logic, and data scope before generation.",
+      "content": "State: Collect User Input\n\nPurpose: Initial state for gathering user strategy requirements and clarifications.\n\nResponsibilities:\n- Collect user strategy request with specific requirements\n- Ask clarifying questions to resolve ambiguities\n- Validate user inputs before proceeding to plan_signals\n\nInput Types Accepted:\n- initial_strategy_request: User describes desired trading strategy and rules\n- clarification_answers: User answers to follow-up questions\n- display_name: User provides final strategy name after backtest passes\n\nWhat This State Collects:\n- objective_type: momentum, mean_reversion, breakout, trend_follow, or other\n- asset: trading symbol or asset class\n- timeframes: trading timeframes (enum from strategy_schema.json)\n- entry rules: clear boolean conditions implementable in Python\n- exit rules: exit conditions (uses TP/SL defaults if not provided)\n- risk limits: max_risk_per_trade, daily_loss_limit, max_open_positions\n\nTriggers for Clarification Questions (max 5):\n- Missing or ambiguous rule names\n- Missing parameter specifications\n- Unclear required columns or data dependencies\n- Unspecified decision logic or conditions\n- Missing backtest scope (asset, timeframes, lookback)\n\nOutput:\n- Structured JSON with state name, input type, user response, and questions array\n\nNext States:\n- Routes to plan_signals when info_sufficient\n- Loops back to collect_user_input for clarification\n- Routes to persist after display_name is provided\n\nIntegration:\n- Entry point for the AI Copilot workflow\n- Collects raw user intent before translation to rules\n- Sets context for all downstream states",
+      "input_types": ["initial_strategy_request", "clarification_answers", "display_name"],
+      "collect": [
+        "objective_type (momentum/mean_reversion/breakout/trend_follow/etc.)",
+        "asset (symbol) and default asset",
+        "timeframe(s) using the allowed enum",
+        "entry rule(s) (clear boolean conditions that can be implemented in python)",
+        "exit rule(s) (if not supplied use TP/SL)",
+        "risk limits (max_risk_per_trade, daily_loss_limit, max_open_positions, etc.), use default values unless provided, do not ask for them"
+      ],
+      "max_questions": 5,
+      "triggers": [
+        "Missing or ambiguous RULE_NAME / rule list",
+        "Missing PARAM_SPEC",
+        "Unclear REQUIRED_COLS",
+        "Unspecified decision logic",
+        "Missing backtest scope: asset, timeframe(s), lookback"
+      ],
+      "output_format": {
+        "type": "object",
+        "required": ["state", "input_type", "user_response", "questions"],
+        "properties": {
+          "state": { "const": "collect_user_input" },
+          "input_type": { "type": "string", "enum": ["initial_strategy_request", "clarification_answers", "display_name"] },
+          "user_response": { "type": "string" },
+          "questions": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      },
+      "validation_rules": {
+        "initial_strategy_request": "Must describe the desired trading strategy",
+        "clarification_answers": "Must address the questions asked in collect_user_input mode",
+        "display_name": "Must be a non-empty string, 1-50 characters"
+      },
+      "transitions": [
+        { "condition": "info_missing", "to": "collect_user_input" },
+        { "condition": "questions_asked", "to": "collect_user_input" },
+        { "condition": "info_sufficient", "to": "plan_signals" },
+        { "condition": "display_name_received", "to": "persist" }
+      ]
+    },
+
+    "plan_signals": {
+      "purpose": "Derive the complete set of unique indicator rule names required by the user's strategy (entry + exit).",
+      "content": "State: Plan Signals\n\nPurpose: Analyze user strategy and determine which indicator/signal rules must be implemented.\n\nCore Task:\n- Extract unique rule names from user's entry and exit conditions\n- Cross-reference with available signals in signals_metadata.json\n- Identify gaps where new custom signals must be generated\n\nInput from User:\n- Parsed strategy request with entry rules and exit rules\n- Asset, timeframes, and risk parameters\n\nProcessing Logic:\n- Parse entry conditions to identify required indicators\n- Parse exit conditions to identify required indicators\n- Deduplicate rule names\n- Map to existing signal definitions if available\n- Flag rules that need custom generation\n\nOutput:\n- Array of unique rule names (indicators) to generate or use\n- Each rule name will be processed in generate_signal state\n\nNext State:\n- Routes to generate_signal for each rule (one rule at a time)\n- After all rules are generated and validated, routes to assemble_package\n\nKey Constraint:\n- Output must be clean list of actionable rule names\n- No expressions or complex logic - just identifier names\n- Each rule flows through complete generate -> validate -> test cycle\n\nRelated:\n- Works with signal_spec.json for generation templates\n- Validates against signal_validation state requirements",
+      "input": {
+        "strategy_request": {
+          "type": "object",
+          "required": ["asset", "entry"],
+          "properties": {
+            "asset": { "type": "string" },
+            "entry": { "type": "array", "items": { "type": "object" } },
+            "exit": { "type": "array", "items": { "type": "object" } },
+            "stop_loss_pct": { "type": "number" },
+            "reward_factor": { "type": "number" }
+          }
+        }
+      },
+      "output_format": {
+        "type": "object",
+        "required": ["state", "rules_needed"],
+        "properties": {
+          "state": { "const": "plan_signals" },
+          "rules_needed": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Unique rule names to implement and register."
+          }
+        }
+      },
+      "transitions": [
+        { "condition": "have_rules", "to": "generate_signal" }
+      ]
+    },
+
+    "generate_signal": {
+      "purpose": "Produce exactly one function + META per rule using signal_spec patterns.",
+      "content": "State: Generate Signal\n\nPurpose: Create Python signal function and metadata for one rule.\n\nInput Requirements:\n- RULE_NAME: Unique identifier for the signal\n- PARAM_SPEC: Parameter definitions and constraints\n- REQUIRED_COLS: DataFrame columns needed (Close, Open, High, Low, Volume, etc)\n- MIN_HISTORY: Minimum bars needed to compute first value\n- DECISION_LOGIC: Clear boolean condition in pseudocode\n\nGeneration Process:\n- Use signal_spec.json meta_schema and signature_contract as template\n- Create Python function with @signal_validator decorator\n- Function signature: def {RULE_NAME}(df: pd.DataFrame, **params) -> bool\n- Return boolean Series indicating True/False for each bar\n- Must conform to meta_schema JSON requirements\n\nOutput Format:\n- Exactly ONE Python code block (triple backticks with python fence)\n- Exactly ONE JSON META block with signal metadata\n- No extra prose or explanation\n\nMETA Block Requirements:\n- Follows meta_schema.json structure\n- rule_name, description, params, requires, min_history\n- All fields must match input specifications exactly\n\nValidation:\n- Function must import only allowed packages\n- Signature must match contract\n- No exceptions on tiny DataFrame\n- Must return bool (not list or Series directly in some cases)\n\nNext State:\n- Routes to validate_signal for preflight checks\n- On validation fail, routes to repair state\n\nReference:\n- See signal_spec.json for complete template and constraints\n- See strategy_validation_spec.json for validation rules",
+      "input_required": ["RULE_NAME", "PARAM_SPEC", "REQUIRED_COLS", "MIN_HISTORY", "DECISION_LOGIC"],
+      "output_contract": {
+        "blocks": [
+          { "type": "python", "fence": "```python", "only_one": true },
+          { "type": "json", "label": "META", "fence": "```json", "only_one": true }
+        ],
+        "no_extra_text": true
+      },
+      "repair_loop_note": "If validation fails, switch to 'repair' with violations.",
+      "reference": "signal_spec.json for template and meta_schema",
+      "transitions": [
+        { "condition": "emit_function_and_meta", "to": "validate_signal" }
+      ]
+    },
+
+    "signal_validation": {
+      "purpose": "Short-run execution to verify signals run without errors and can produce at least one trade.",
+      "content": "State: Signal Validation\n\nPurpose: Test generated signal function on minimal historical data.\n\nValidation Criteria:\n- Signal must run without runtime errors\n- Signal must produce at least one True value (trade trigger)\n- Signal must respect min_history requirement\n- Signal must return correct type (bool or Series of bool)\n\nTest Setup:\n- Uses 50-200 bars of historical data (short lookback)\n- Real market data for the asset and timeframe\n- Parameters set to values specified in META block\n\nTest Process:\n- Load OHLC data for specified asset, timeframe, lookback_bars\n- Call signal function with parameters\n- Check for exceptions or warnings\n- Count True values in result\n- Verify results make sense\n\nOutput:\n- On success: ran=true, trades >= 1, no errors\n- On failure: error details, exception messages\n\nDecision Logic:\n- Success: Proceeds to next rule or state based on rules_remaining\n- Failure: Routes to repair state with error details\n\nRelated:\n- Uses signal code generated in generate_signal state\n- Validates against signal_spec.json requirements\n- May identify edge cases before backtest\n\nBoundary Conditions:\n- Handles edge cases like insufficient history gracefully\n- Respects parameter constraints\n- Tests with real market data patterns",
+      "assistant_output_schema": "tool_spec.json#/assistant_to_backend/request_signal_validation_schema",
+      "success_condition": "ran = true AND trades >= 1",
+      "reference": "tool_spec.json for request format",
+      "transitions": [
+        { "condition": "ok", "to": "next_rule_or_assemble" },
+        { "condition": "fail", "to": "repair" }
+      ]
+    },
+
+    "validate_signal": {
+      "purpose": "Backend preflight checks for the generated function.",
+      "content": "State: Validate Signal\n\nPurpose: Perform static and dynamic checks on generated signal function.\n\nBackend Preflight Checks:\n1. Import Analysis:\n   - Only allowed packages: pandas, numpy, scipy, ta, etc\n   - No arbitrary code execution (no eval, exec, __import__)\n\n2. Decorator Verification:\n   - @signal_validator decorator present\n   - Registered name matches function name\n\n3. Signature Contract:\n   - First parameter must be df: pd.DataFrame\n   - All other parameters explicitly typed (int, float, bool, str)\n   - Return type annotation: -> bool\n\n4. Runtime Behavior:\n   - Executes on tiny DataFrame (10 rows) without exceptions\n   - Does not modify DataFrame shape or columns\n   - Returns proper boolean type\n\n5. Metadata Validation:\n   - META block conforms to meta_schema.json\n   - All required fields present and valid\n   - Parameter specs match function signature\n\nCheck Result:\n- On Success: Output {\"state\": \"validate_signal\", \"status\": \"OK\"}\n- On Failure: Output {\"state\": \"repair\", \"violations\": [...], \"checker_messages\": [...]}\n\nViolation Codes:\n- IMPORT_VIOLATION: Disallowed import detected\n- DECORATOR_MISSING: Missing @signal_validator\n- SIGNATURE_MISMATCH: Wrong function signature\n- RUNTIME_ERROR: Exception during test execution\n- META_INVALID: Metadata does not conform to schema\n\nNext State:\n- Success: Routes to signal_validation for runtime test\n- Failure: Routes to repair with detailed violation information\n\nReference:\n- See strategy_validation_spec.json for complete check definitions",
+      "backend_checks": [
+        "Import only allowed packages",
+        "Decorator present; registered name == function name",
+        "Signature: df: pd.DataFrame first, explicit typed params, -> bool",
+        "No exceptions; returns bool on tiny df",
+        "df shape/columns unchanged",
+        "META block conforms to meta schema"
+      ],
+      "assistant_output_on_success": { "state": "validate_signal", "status": "OK" },
+      "assistant_output_on_failure": {
+        "state": "repair",
+        "violations": ["array of codes"],
+        "checker_messages": ["short messages"]
+      },
+      "reference": "strategy_validation_spec.json for check details",
+      "transitions": [
+        { "condition": "validation_ok", "to": "signal_validation" },
+        { "condition": "validation_fail", "to": "repair" }
+      ]
+    },
+
+    "repair": {
+      "purpose": "Fix only the reported violations and re-emit the function + META.",
+      "content": "State: Repair\n\nPurpose: Correct violations found during preflight validation.\n\nInput:\n- violations: Array of violation codes (IMPORT_VIOLATION, DECORATOR_MISSING, etc)\n- checker_messages: Detailed error messages from validation\n- Original function and META block\n\nRepair Rules (Critical):\n1. Do NOT modify working parts of the code\n2. Change ONLY what is necessary to satisfy violations\n3. Preserve original logic, algorithm, and variable names\n4. Do NOT refactor or optimize\n5. Do NOT add new functionality\n\nCommon Fixes:\n- IMPORT_VIOLATION: Replace disallowed imports with allowed equivalents\n- DECORATOR_MISSING: Add @signal_validator() decorator\n- SIGNATURE_MISMATCH: Add proper type annotations and parameters\n- RUNTIME_ERROR: Debug and fix specific exception cause\n- META_INVALID: Correct metadata to match meta_schema\n\nOutput Format:\n- Exactly same format as generate_signal state\n- Python code block with fixed function\n- JSON META block with corrected metadata\n- No prose or explanation\n\nProcessing:\n- Fix and re-emit entire function (not just changed lines)\n- Ensure complete code is valid and self-contained\n- Metadata must be valid JSON\n\nNext State:\n- Routes back to validate_signal for re-check\n- Loops until no violations remain\n- After validation passes, proceeds to signal_validation\n\nConstraint:\n- Maximum repair iterations before escalating to user is implicit\n- Aim for minimal changes to reach valid state",
+      "rules": [
+        "Do not modify working parts",
+        "Change only what is required to satisfy violations",
+        "Re-emit full function + META with no prose"
+      ],
+      "output_contract": "Same as generate_signal",
+      "transitions": [
+        { "condition": "revalidated_ok", "to": "validate_signal" }
+      ]
+    },
+
+    "assemble_package": {
+      "purpose": "After all rules are valid, assemble/import them so they're registered in RuleRegistry.",
+      "content": "State: Assemble Package\n\nPurpose: Finalize and register all validated signal functions.\n\nAssembly Process:\n- Collect all validated signal functions from generate_signal outputs\n- Collect all signal metadata (META blocks)\n- Register each signal in the system's RuleRegistry\n- Create final strategy package with all components\n\nStatus Check:\n- All signals must be validated and tested\n- All violations must be resolved\n- All functions must be syntactically correct\n\nAction:\n- Import signal functions into execution environment\n- Register each with RuleRegistry under rule name\n- Store metadata for strategy documentation\n- Prepare for backtest execution\n\nOutput:\n- Simple acknowledgment: {\"state\": \"assemble_package\", \"status\": \"READY\"}\n- All signals now available for strategy execution\n\nNext State:\n- Routes to request_backtest to run full strategy backtest\n- Signals are now locked and cannot be modified\n\nRelated:\n- All signals were generated and validated in prior states\n- RuleRegistry maintains signal definitions during backtest\n- Strategy configuration includes assembled signal set",
+      "assistant_output": { "state": "assemble_package", "status": "READY" },
+      "transitions": [
+        { "condition": "assembled", "to": "request_backtest" }
+      ]
+    },
+
+    "request_backtest": {
+      "purpose": "Prepare a structured backtest request for the backend.",
+      "content": "State: Request Backtest\n\nPurpose: Prepare and submit backtest request with full strategy configuration.\n\nBacktest Configuration:\n- Asset: Symbol or asset class to backtest\n- Timeframe: E.g., \"1h\", \"4h\", \"1d\"\n- Lookback bars: Historical data to fetch (typically 500-5000 bars)\n- Entry signals: Registered signal functions\n- Exit signals: Stop-loss and take-profit logic\n- Risk parameters: Position size, stop loss %, reward factor\n\nRequest Format:\n- Python code to execute strategy on backend\n- Strategy JSON with entry/exit configuration\n- Asset, timeframe, lookback parameters\n- Initial equity and fees/slippage configuration\n\nBackend Processing:\n1. Fetch historical OHLC data\n2. Execute strategy logic on each bar\n3. Simulate entries and exits\n4. Calculate metrics (win rate, Sharpe ratio, max drawdown, etc)\n5. Return results and metrics\n\nOutput:\n- Structured request object with all above fields\n- Routes to backend via tool_spec interface\n- Backend processes asynchronously\n\nNext State:\n- Routes to backtest_results when backend completes\n- Backend returns metrics and performance data\n\nReference:\n- tool_spec.json for request schema\n- Strategy includes all assembled signals",
+      "assistant_output_schema": "tool_spec.json#/assistant_to_backend/request_backtest_schema",
+      "backend_actions_expected": [
+        { "call": "get_data", "args": ["asset", "timeframes", "lookback_days"] },
+        { "call": "run_backtest", "args": ["data", "strategy_config", "stop_loss_pct", "reward_factor", "initial_equity", "slippage_bps", "fees_bps"] }
+      ],
+      "reference": "tool_spec.json for request format",
+      "transitions": [
+        { "condition": "backend_ack", "to": "backtest_results" }
+      ]
+    },
+
+    "backtest_results": {
+      "purpose": "Receive backend metrics and decide pass/fail.",
+      "content": "State: Backtest Results\n\nPurpose: Analyze backtest metrics and decide if strategy meets performance thresholds.\n\nInput Metrics from Backend:\n- Total trades: Number of entry/exit cycles\n- Win rate: Percentage of winning trades\n- Profit factor: Gross profit / gross loss\n- Sharpe ratio: Risk-adjusted return\n- Max drawdown: Largest peak-to-trough decline\n- Return: Total strategy return %\n- Other metrics as defined in tool_spec.json\n\nPass/Fail Decision:\n- Compare metrics against threshold_spec.json thresholds\n- Apply decision_rule (e.g., all of: win_rate > 0.40, profit_factor > 1.2, etc)\n- Decision is PASS if all thresholds met, FAIL otherwise\n\nOutput Format:\n- Structured JSON with mode, decision, metrics, thresholds\n- mode: \"backtest_results\"\n- decision: \"PASS\" or \"FAIL\"\n- metrics: Actual values achieved\n- thresholds: Expected values from threshold_spec\n\nNext State (Decision Tree):\n- PASS: Routes to request_display_name (ask user for strategy name)\n- FAIL: Routes back to collect_user_input (restart strategy design)\n\nAnalysis:\n- Compare each metric to threshold\n- Identify which constraints passed/failed\n- Prepare explanation for user decision\n\nReference:\n- threshold_spec.json for decision criteria\n- tool_spec.json for metrics schema",
+      "backend_payload_schema": "tool_spec.json#/backend_to_assistant/backtest_results_schema",
+      "assistant_output_schema": {
+        "type": "object",
+        "required": ["mode", "decision", "metrics", "thresholds"],
+        "properties": {
+          "mode": { "const": "backtest_results" },
+          "decision": { "type": "string", "enum": ["PASS", "FAIL"] },
+          "metrics": "See tool_spec.json for details",
+          "thresholds": "See threshold_spec.json for decision criteria"
+        }
+      },
+      "reference": "threshold_spec.json for decision rules",
+      "transitions": [
+        { "condition": "PASS", "to": "request_display_name" },
+        { "condition": "FAIL", "to": "collect_user_input" }
+      ]
+    },
+
+    "request_display_name": {
+      "purpose": "Ask the user for a human-friendly strategy display name only after PASS.",
+      "content": "State: Request Display Name\n\nPurpose: Collect user-provided name for successful strategy.\n\nContext:\n- Backtest passed all performance thresholds\n- Strategy is ready for deployment or further use\n- Display name is user-friendly identifier\n\nRequest:\n- Ask user for display name (1-50 characters, alphanumeric + spaces)\n- Keep it descriptive but concise\n- Examples: \"SMA Crossover Daily\", \"Momentum Entry Strategy\"\n\nValidation:\n- Name must be non-empty string\n- Maximum 50 characters\n- Should be unique across user's strategies\n\nOutput:\n- Simple prompt message requesting name\n- Wait for user input via collect_user_input state with input_type=\"display_name\"\n\nNext State:\n- Routes back to collect_user_input (input_type=\"display_name\")\n- User provides name\n- Routes to persist state\n\nRelated:\n- Occurs only after PASS in backtest_results\n- Display name used for strategy identification and management\n- Part of final strategy package",
+      "assistant_output": {
+        "state": "request_display_name",
+        "prompt": "Backtest passed thresholds. Please provide a display name for this strategy."
+      },
+      "transitions": [
+        { "condition": "name_requested", "to": "collect_user_input" }
+      ]
+    },
+
+    "persist": {
+      "purpose": "Persist functions and strategy config after user provides display name.",
+      "content": "State: Persist\n\nPurpose: Save finalized strategy to persistent storage.\n\nPersistence Actions:\n1. Store signal functions with source code\n2. Store strategy configuration (entry, exit, parameters)\n3. Store backtest results and metrics\n4. Store display name and metadata\n5. Register strategy in user's strategy library\n\nData Persisted:\n- All generated signal functions (Python code)\n- Signal metadata (parameters, requires, min_history)\n- Strategy configuration (entry/exit rules, risk parameters)\n- Backtest metrics and performance summary\n- User-provided display name\n- Timestamp and version info\n\nStorage:\n- Signal functions registered in RuleRegistry\n- Strategy config stored in database\n- Linked to user account\n- Queryable for future use or modification\n\nOutput:\n- persist_request object with all components\n- display_name: User-provided strategy name\n- strategy_config: Full configuration object\n- registered_rules: Array of signal function names\n\nNext State:\n- Routes to done state after successful persistence\n- Strategy now available for deployment\n\nReference:\n- RuleRegistry for function persistence\n- Strategy database schema",
+      "assistant_output_schema": {
+        "type": "object",
+        "required": ["state", "persist_request"],
+        "properties": {
+          "state": { "const": "persist" },
+          "persist_request": {
+            "type": "object",
+            "required": ["display_name", "strategy_config", "registered_rules"],
+            "properties": {
+              "display_name": { "type": "string" },
+              "strategy_config": { "type": "object" },
+              "registered_rules": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "transitions": [
+        { "condition": "persist_ok", "to": "done" }
+      ]
+    },
+
+    "done": {
+      "purpose": "Terminal success state.",
+      "content": "State: Done\n\nPurpose: Terminal state indicating successful strategy creation and persistence.\n\nCompletion Indicators:\n- User strategy successfully created\n- All signals generated and validated\n- Backtest passed performance thresholds\n- Strategy persisted to storage\n- Display name assigned\n\nStatus:\n- Final state in the workflow\n- Signals registered and available\n- Strategy ready for deployment\n- Workflow complete\n\nOutput:\n- Simple acknowledgment: {\"state\": \"done\", \"status\": \"OK\"}\n\nNext Actions:\n- User can deploy strategy\n- User can view strategy details\n- User can start new strategy design\n- System can monitor deployed strategy\n\nWorkflow Summary:\n1. Started in collect_user_input with user requirements\n2. Planned signals needed in plan_signals\n3. Generated and validated each signal\n4. Tested signals in signal_validation\n5. Assembled complete strategy package\n6. Ran backtest and verified performance\n7. Persisted strategy with user name\n8. Reached done terminal state\n\nArchived Strategy:\n- Now available in strategy library\n- Can be reviewed, modified, or deployed\n- Performance metrics and history preserved",
+      "assistant_output": { "state": "done", "status": "OK" }
+    }
+  },
+
+  "transitions": [
+    { "from": "collect_user_input", "condition": "info_missing", "to": "collect_user_input" },
+    { "from": "collect_user_input", "condition": "questions_asked", "to": "collect_user_input" },
+    { "from": "collect_user_input", "condition": "info_sufficient", "to": "plan_signals" },
+    { "from": "collect_user_input", "condition": "display_name_received", "to": "persist" },
+    { "from": "plan_signals", "condition": "have_rules", "to": "generate_signal" },
+    { "from": "generate_signal", "condition": "emit_function_and_meta", "to": "validate_signal" },
+    { "from": "validate_signal", "condition": "validation_ok", "to": "signal_validation" },
+    { "from": "validate_signal", "condition": "validation_fail", "to": "repair" },
+    { "from": "signal_validation", "condition": "ok", "to": "next_rule_or_assemble" },
+    { "from": "signal_validation", "condition": "fail", "to": "repair" },
+    { "from": "repair", "condition": "revalidated_ok", "to": "validate_signal" },
+    { "from": "next_rule_or_assemble", "condition": "more_rules_remaining", "to": "generate_signal" },
+    { "from": "next_rule_or_assemble", "condition": "all_rules_ready", "to": "assemble_package" },
+    { "from": "assemble_package", "condition": "assembled", "to": "request_backtest" },
+    { "from": "request_backtest", "condition": "backend_ack", "to": "backtest_results" },
+    { "from": "backtest_results", "condition": "PASS", "to": "request_display_name" },
+    { "from": "backtest_results", "condition": "FAIL", "to": "collect_user_input" },
+    { "from": "request_display_name", "condition": "name_requested", "to": "collect_user_input" },
+    { "from": "persist", "condition": "persist_ok", "to": "done" }
+  ]
+}
+

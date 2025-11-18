@@ -1,0 +1,146 @@
+{
+  "title": "Signal Function Specification",
+  "version": "1.0",
+  "purpose": "Define strict requirements for a single registry-compatible indicator function that returns a boolean trading signal.",
+
+  "meta_schema": {
+    "type": "object",
+    "required": ["rule_name", "requires", "min_history", "params"],
+    "properties": {
+      "rule_name": { "type": "string" },
+      "requires": { "type": "array", "items": { "type": "string" } },
+      "min_history": { "type": "integer", "minimum": 1 },
+      "params": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string", "enum": ["int", "float", "bool", "str"] },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "optional": { "type": "boolean" }
+          },
+          "required": ["type"]
+        }
+      }
+    }
+  },
+
+  "output_contract": {
+    "type": "object",
+    "required": ["python_code", "meta_block"],
+    "properties": {
+      "python_code": { "type": "string", "description": "The function implementation in Python" },
+      "meta_block": { "$ref": "#/meta_schema" }
+    }
+  },
+
+  "registry_contract": {
+    "decorator": "@RuleRegistry.register(\"<exact_name>\")",
+    "name_rule": "Function name MUST equal the registered <exact_name> string exactly.",
+    "import_path": "from MangroveApp.domains.indicators.registry import RuleRegistry"
+  },
+
+  "signature_contract": {
+    "signature_pattern": "def <exact_name>(df: pd.DataFrame, <explicit_params>) -> bool",
+    "rules": [
+      "First argument MUST be named 'df' and typed 'pd.DataFrame'.",
+      "All additional parameters MUST be explicitly named (no **kwargs), each with a type hint.",
+      "Return annotation MUST be '-> bool'."
+    ],
+    "disallowed": ["*args", "**kwargs"]
+  },
+
+  "behavior_contract": {
+    "returns": "bool only (True/False).",
+    "side_effects": "None. Do not mutate df, do not print/log, do not write files, do not alter globals.",
+    "errors": "Function MUST NOT raise. On any error or unmet preconditions, return False.",
+    "insufficient_history": "Guard early and return False if df length is insufficient for the largest window used.",
+    "determinism": "Pure function of inputs; no randomness or time-based behavior."
+  },
+
+  "data_contract": {
+    "allowed_columns": [
+      "timestamp",
+      "Open",
+      "High",
+      "Low",
+      "Close",
+      "Volume",
+      "trades_count",
+      "volume_traded_usd",
+      "Asset"
+    ],
+    "access_rules": [
+      "Read-only access to df. Do not add/drop/rename columns or modify values.",
+      "Prefer vectorized/rolling/windowed operations; avoid per-row loops when possible."
+    ]
+  },
+
+  "docstring_contract": {
+    "must_include": [
+      "One-sentence purpose.",
+      "Required columns (subset of allowed_columns).",
+      "Parameter list with types and meaning.",
+      "Preconditions (e.g., minimum history) and failure behavior."
+    ]
+  },
+
+  "selftest_contract": {
+    "attribute_name": "__selftest__",
+    "structure": {
+      "df": "A minimal deterministic DataFrame literal with needed columns.",
+      "kwargs": "Dict of parameters to pass to the function.",
+      "expect": "Boolean expected result."
+    },
+    "example_skeleton": {
+      "df": { "Close": [1, 1, 2, 3, 5, 8] },
+      "kwargs": { "period": 3 },
+      "expect": true
+    },
+    "rules": [
+      "Place the __selftest__ dict directly after the function definition.",
+      "The test must be runnable without external data or network."
+    ]
+  },
+
+  "style_contract": {
+    "imports": [
+      "import pandas as pd",
+      "from MangroveApp.domains.indicators.registry import RuleRegistry"
+    ],
+    "structure_order": [
+      "imports",
+      "decorated function",
+      "__selftest__ assignment"
+    ],
+    "performance_note": "Target linear time in the number of rows used; avoid O(n^2) constructs."
+  },
+
+  "acceptance_checks_hint": [
+    "Function is registered under the exact name and present in RuleRegistry._registry.",
+    "Function __name__ equals registered name.",
+    "inspect.signature validates first param df: pd.DataFrame and explicit typed params.",
+    "Calling function on tiny valid df returns bool and does not mutate df.",
+    "META block validates against meta_schema."
+  ],
+
+  "generation_instructions": {
+    "do": [
+      "Emit ONLY the two required blocks in the specified order.",
+      "Short-circuit on insufficient data.",
+      "Use slicing/rolling means where appropriate."
+    ],
+    "dont": [
+      "Do not emit explanatory prose outside the code/META blocks unless part of a dialog with the user for clarification.",
+      "Do not read or write files, or import anything beyond the allowed imports.",
+      "Do not raise exceptions."
+    ]
+  },
+
+  "minimal_python_template": "from __future__ import annotations\\nimport pandas as pd\\nfrom MangroveApp.domains.indicators.registry import RuleRegistry\\n\\n@RuleRegistry.register(\\\"<RULE_NAME>\\\")\\ndef <RULE_NAME>(df: pd.DataFrame, <PARAMS_WITH_TYPES>) -> bool:\\n    \\\"\\\"\\\"<One-sentence purpose>\\n    Requires columns: <list>\\n    Preconditions: <describe>\\n    Params: <describe>\\n    \\\"\\\"\\\"\\n    # 1) Guards\\n    # 2) Compute windowed stats\\n    # 3) Decide\\n    return False\\n\\n<RULE_NAME>.__selftest__ = {\\n  \\\"df\\\": pd.DataFrame({<MINIMAL_DATA>}),\\n  \\\"kwargs\\\": {<PARAMS_VALUES>},\\n  \\\"expect\\\": false\\n}"
+}
+
+
+
+

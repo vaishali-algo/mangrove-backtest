@@ -1,0 +1,123 @@
+{
+  "title": "Mangrove Strategy Creation Flow",
+  "version": "1.0",
+  "description": "State machine definition for the AI Copilot strategy generation workflow.",
+  
+  "state_machine": {
+    "start": "collect_user_input",
+    "transitions": [
+      { "from": "collect_user_input", "condition": "info_missing", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "questions_asked", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "info_sufficient", "to": "plan_signals" },
+      { "from": "plan_signals", "condition": "have_rules", "to": "generate_signal" },
+      { "from": "generate_signal", "condition": "emit_function_and_meta", "to": "validate_signal" },
+      { "from": "validate_signal", "condition": "validation_ok", "to": "signal_validation" }, 
+      { "from": "validate_signal", "condition": "validation_fail", "to": "repair" },
+      { "from": "signal_validation", "condition": "ok", "to": "next_rule_or_assemble" },
+      { "from": "signal_validation", "condition": "fail", "to": "repair" },
+      { "from": "repair", "condition": "revalidated_ok", "to": "validate_signal" },
+      { "from": "next_rule_or_assemble", "condition": "more_rules_remaining", "to": "generate_signal" },
+      { "from": "next_rule_or_assemble", "condition": "all_rules_ready", "to": "assemble_package" },
+      { "from": "assemble_package", "condition": "assembled", "to": "request_backtest" },
+      { "from": "request_backtest", "condition": "backend_ack", "to": "backtest_results" },
+      { "from": "backtest_results", "condition": "PASS", "to": "request_display_name" },
+      { "from": "backtest_results", "condition": "FAIL", "to": "collect_user_input" },
+      { "from": "request_display_name", "condition": "name_requested", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "display_name_received", "to": "persist" },
+      { "from": "persist", "condition": "persist_ok", "to": "done" }
+    ]
+  },
+
+  "states": {
+    "collect_user_input": {
+      "purpose": "Collect user input, answer questions, or requests for information. Resolve ambiguities about rules, params, required columns, logic, and data scope before generation."
+    },
+    "plan_signals": {
+      "purpose": "Derive the complete set of unique indicator rule names required by the user's strategy (entry + exit)."
+    },
+    "generate_signal": {
+      "purpose": "Produce exactly one function + META per rule using signal_spec.json."
+    },
+    "signal_validation": {
+      "purpose": "Short-run execution to verify signals run without errors and can produce at least one trade."
+    },
+    "validate_signal": {
+      "purpose": "Backend preflight checks for the generated function."
+    },
+    "repair": {
+      "purpose": "Fix only the reported violations and re-emit the function + META."
+    },
+    "assemble_package": {
+      "purpose": "After all rules are valid, assemble/import them so they're registered in RuleRegistry."
+    },
+    "request_backtest": {
+      "purpose": "Prepare a structured backtest request for the backend."
+    },
+    "backtest_results": {
+      "purpose": "Receive backend metrics and decide pass/fail."
+    },
+    "request_display_name": {
+      "purpose": "Ask the user for a human-friendly strategy display name only after PASS."
+    },
+    "persist": {
+      "purpose": "Persist functions and strategy config after user provides display name."
+    },
+    "done": {
+      "purpose": "Terminal success state."
+    }
+  },
+
+  "state_bindings": {
+    "generate_signal": {
+      "uses": ["signal_spec"],
+      "contracts": [
+        "agentic/signal_spec.json#/output_contract",
+        "agentic/signal_spec.json#/meta_schema"
+      ]
+    },
+    "validate_signal": {
+      "uses": ["strategy_validation_spec"],
+      "contracts": [
+        "agentic/strategy_validation_spec.json#/checks",
+        "agentic/strategy_validation_spec.json#/result_schema"
+      ]
+    },
+    "signal_validation": {
+      "uses": ["tool_spec", "strategy_schema"],
+      "contracts": [
+        "agentic/tool_spec.json#/assistant_to_backend/request_signal_validation_schema",
+        "context/strategy_schema.json"
+      ]
+    },
+    "request_backtest": {
+      "uses": ["tool_spec", "strategy_schema"],
+      "contracts": [
+        "agentic/tool_spec.json#/assistant_to_backend/request_backtest_schema",
+        "context/strategy_schema.json"
+      ]
+    },
+    "backtest_results": {
+      "uses": ["tool_spec", "thresholds"],
+      "contracts": [
+        "agentic/tool_spec.json#/backend_to_assistant/backtest_results_schema",
+        "agentic/threshold_spec.json#/thresholds"
+      ]
+    },
+    "collect_user_input": {
+      "uses": [],
+      "contracts": [
+        "User input validation and processing"
+      ]
+    }
+  },
+
+  "references": {
+    "signal_spec": "agentic/signal_spec.json",
+    "strategy_validation_spec": "agentic/strategy_validation_spec.json",
+    "thresholds": "agentic/threshold_spec.json",
+    "tool_spec": "agentic/tool_spec.json",
+    "strategy_schema": "context/strategy_schema.json",
+    "example_bundle": "context/example_bundle.txt"
+  }
+}
+

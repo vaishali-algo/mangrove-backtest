@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# Git pre-commit hook to run pytest
+# Exits with non-zero status to prevent commit if tests fail
+
+# Load .env file if it exists
+if [ -f .env ]; then
+    export $(grep -v '^#' .env | xargs)
+fi
+
+# Set TEST_SUITE to 'fast' if not already set
+TEST_SUITE=${TEST_SUITE:-fast}
+
+echo "Running pytest (test suite: $TEST_SUITE) before commit..."
+
+# Activate conda environment if available
+if command -v conda &> /dev/null; then
+    source "$(conda info --base)/etc/profile.d/conda.sh"
+    if conda env list | grep -q "athena"; then
+        conda activate athena
+    fi
+fi
+
+# Run pytest with test suite selection
+pytest tests/ --test-suite=$TEST_SUITE -q --tb=short
+
+# Capture exit code
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo ""
+    echo "Tests failed. Commit aborted."
+    echo "Fix the failing tests before committing."
+    exit 1
+fi
+
+echo "All tests passed. Proceeding with commit."
+exit 0
+

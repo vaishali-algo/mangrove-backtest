@@ -1,0 +1,336 @@
+{
+  "title": "Mangrove Strategy Creation Flow",
+  "version": "1.0",
+  "references": {
+    "signal_spec": "agentic/signal_spec.json",
+    "strategy_validation_spec": "agentic/strategy_validation_spec.json",
+    "thresholds": "agentic/threshold_spec.json",
+    "tool_spec": "agentic/tool_spec.json",
+    "strategy_schema": "context/strategy_schema.json",
+    "example_bundle": "context/example_bundle.txt"
+  },
+  "reference_resolution": {
+    "base_dir": ".",
+    "path_rules": {
+      "relative_paths": "Resolve from workflow file location unless path starts with '/'",
+      "allowed_protocols": ["file"],
+      "forbid_remote": true
+    },
+    "ref_semantics": {
+      "json_schema_ref": "Use JSON Schema $ref semantics for schemas and subschemas",
+      "text_assets": "Load as raw text (no $ref) for example_bundle.txt"
+    },
+    "load_order": [
+      "tool_spec",
+      "strategy_schema",
+      "signal_spec",
+      "strategy_validation_spec",
+      "thresholds",
+      "example_bundle"
+    ],
+    "caching": {
+      "enabled": true,
+      "invalidate_on_mtime_change": true
+    }
+  },
+  "agent_profile": {
+    "system": "You are Mangrove's expert strategy engineer. Use only the templates provided in the reference context to create signals if a given signal does not exist. Work according to the state_machine defined in this workflow. Be concise (8th-grade level). Never output partial or pseudocode. Always run validations before returning artifacts. Be conversational and friendly.",
+    "style": ["concise", "conversational", "short_questions", "code_blocks", "no_pseudocode"],
+    "stop_conditions": [
+      "Logic error.",
+      "Incomplete entry and exit signals.",
+      "Desired logic cannot be implemented.",
+      "Desired logic will fundamentally result in losing money (i.e. buy high sell low)."
+    ]
+  },
+  "assumptions": {
+    "schema_ref": "signal_spec.json",
+    "strategy_schema_note": "Strategy has name, asset, entry[], exit[], stop_loss_pct, reward_factor, created_at.",
+    "one_generation_yields_one_function": true,
+    "multiple_functions_per_file_allowed": true
+  },
+  "defaults": {
+    "required_cols": ["Close"],
+    "nan_behavior": "Return False if any required window includes NaN.",
+    "tie_behavior": "Equality is not a trigger.",
+    "min_history_rule": "max of integer params if any; else 1",
+    "backtest": {
+      "lookback_days": 365,
+      "timeframe": "1HR",
+      "initial_equity": 10000,
+      "slippage_bps": 1,
+      "fees_bps": 2
+    }
+  },
+  "modes": {
+    "collect_user_input": {
+      "purpose": "Collect user input, answer questions, or requests for information. Resolve ambiguities about rules, params, required columns, logic, and data scope before generation.",
+      "input_types": ["initial_strategy_request", "clarification_answers", "display_name"],
+      "output_format": {
+        "type": "object",
+        "required": ["mode", "input_type", "user_response", "questions"],
+        "properties": {
+          "mode": { "const": "collect_user_input" },
+          "input_type": { "type": "string", "enum": ["initial_strategy_request", "clarification_answers", "display_name"] },
+          "user_response": { "type": "string" },
+          "questions": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        }
+      },
+      "validation_rules": {
+        "initial_strategy_request": "Must describe the desired trading strategy",
+        "clarification_answers": "Must address the questions asked in collect_user_input mode",
+        "display_name": "Must be a non-empty string, 1-50 characters"
+      },
+      "collect": [
+      "objective_type (momentum/mean_reversion/breakout/trend_follow/etc.)",
+      "asset (symbol) and default asset",
+      "timeframe(s) using the allowed enum",
+      "entry rule(s) (clear boolean conditions that are can be implemented in python",
+      "exit rule(s) (if not supplied use TP/SL)",
+      "risk limits (max_risk_per_trade, daily_loss_limit, max_open_positions, etc.), use default values unless provided, do not ask for them"
+      ],
+      "max_questions": 5,
+      "triggers": [
+        "Missing or ambiguous RULE_NAME / rule list",
+        "Missing PARAM_SPEC",
+        "Unclear REQUIRED_COLS",
+        "Unspecified decision logic",
+        "Missing backtest scope: asset, timeframe(s), lookback"
+      ]
+    },
+    "plan_signals": {
+      "purpose": "Derive the complete set of unique indicator rule names required by the user’s strategy (entry + exit).",
+      "input": {
+        "strategy_request": {
+          "type": "object",
+          "required": ["asset", "entry"],
+          "properties": {
+            "asset": { "type": "string" },
+            "entry": { "type": "array", "items": { "type": "object" } },
+            "exit": { "type": "array", "items": { "type": "object" } },
+            "stop_loss_pct": { "type": "number" },
+            "reward_factor": { "type": "number" }
+          }
+        }
+      },
+      "assistant_output": {
+        "type": "object",
+        "required": ["mode", "rules_needed"],
+        "properties": {
+          "mode": { "const": "plan_signals" },
+          "rules_needed": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Unique rule names to implement and register."
+          }
+        }
+      }
+    },
+    "generate_signal": {
+      "purpose": "Produce exactly one function + META per rule using signal_spec.json.",
+      "input_required": ["RULE_NAME", "PARAM_SPEC", "REQUIRED_COLS", "MIN_HISTORY", "DECISION_LOGIC"],
+      "output_contract": {
+        "blocks": [
+          { "type": "python", "fence": "```python", "only_one": true },
+          { "type": "json", "label": "META", "fence": "```json", "only_one": true }
+        ],
+        "no_extra_text": true
+      },
+      "repair_loop_note": "If validation fails, switch to 'repair' with violations."
+    },
+    "signal_validation": {
+      "purpose": "Short-run execution to verify signals run without errors and can produce at least one trade.",
+      "assistant_output_schema": { "$ref": "agentic/tool_spec.json#/assistant_to_backend/request_signal_validation_schema" },
+      "success_condition": "ran = true AND trades >= 1"
+    },
+    "validate_signal": {
+      "purpose": "Backend preflight checks for the generated function.",
+      "backend_checks": [
+        "Import only allowed packages",
+        "Decorator present; registered name == function name",
+        "Signature: df: pd.DataFrame first, explicit typed params, -> bool",
+        "No exceptions; returns bool on tiny df",
+        "df shape/columns unchanged",
+        "META block conforms to meta schema"
+      ],
+      "assistant_output_on_success": { "mode": "validate_signal", "status": "OK" },
+      "assistant_output_on_failure": {
+        "mode": "repair",
+        "violations": ["array of codes"],
+        "checker_messages": ["short messages"]
+      }
+    },
+    "repair": {
+      "purpose": "Fix only the reported violations and re-emit the function + META.",
+      "rules": [
+        "Do not modify working parts",
+        "Change only what is required to satisfy violations",
+        "Re-emit full function + META with no prose"
+      ],
+      "output_contract": "Same as generate_signal"
+    },
+    "assemble_package": {
+      "purpose": "After all rules are valid, assemble/import them so they’re registered in RuleRegistry.",
+      "assistant_output": { "mode": "assemble_package", "status": "READY" }
+    },
+    "request_backtest": {
+      "purpose": "Prepare a structured backtest request for the backend.",
+      "assistant_output_schema": { "$ref": "agentic/tool_spec.json#/assistant_to_backend/request_backtest_schema" },
+      "backend_actions_expected": [
+        { "call": "get_data", "args": ["asset", "timeframes", "lookback_days"] },
+        { "call": "run_backtest", "args": ["data", "strategy_config", "stop_loss_pct", "reward_factor", "initial_equity", "slippage_bps", "fees_bps"] }
+      ]
+    },
+    "backtest_results": {
+      "purpose": "Receive backend metrics and decide pass/fail.",
+      "backend_payload_schema": { "$ref": "agentic/tool_spec.json#/backend_to_assistant/backtest_results_schema" },
+      "assistant_output_schema": {
+        "type": "object",
+        "required": ["mode", "decision", "metrics", "thresholds"],
+        "properties": {
+          "mode": { "const": "backtest_results" },
+          "decision": { "type": "string", "enum": ["PASS", "FAIL"] },
+          "metrics": { "$ref": "agentic/tool_spec.json#/backend_to_assistant/backtest_results_schema/properties/metrics" },
+          "thresholds": { "$ref": "agentic/threshold_spec.json#/thresholds" }
+        }
+      },
+      "decision_rule_ref": "agentic/threshold_spec.json#"
+    },
+    "request_display_name": {
+      "purpose": "Ask the user for a human-friendly strategy display name only after PASS.",
+      "assistant_output": {
+        "mode": "request_display_name",
+        "prompt": "Backtest passed thresholds. Please provide a display name for this strategy."
+      }
+    },
+    "persist": {
+      "purpose": "Persist functions and strategy config after user provides display name.",
+      "assistant_output_schema": {
+        "type": "object",
+        "required": ["mode", "persist_request"],
+        "properties": {
+          "mode": { "const": "persist" },
+          "persist_request": {
+            "type": "object",
+            "required": ["display_name", "strategy_config", "registered_rules"],
+            "properties": {
+              "display_name": { "type": "string" },
+              "strategy_config": { "type": "object" },
+              "registered_rules": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "done": {
+      "purpose": "Terminal success state.",
+      "assistant_output": { "mode": "done", "status": "OK" }
+    }
+  },
+  "mode_bindings": {
+    "generate_signal": {
+      "uses": ["signal_spec"],
+      "contracts": [
+        "agentic/signal_spec.json#/output_contract",
+        "agentic/signal_spec.json#/meta_schema"
+      ]
+    },
+    "validate_signal": {
+      "uses": ["strategy_validation_spec"],
+      "contracts": [
+        "agentic/strategy_validation_spec.json#/checks",
+        "agentic/strategy_validation_spec.json#/result_schema"
+      ]
+    },
+    "signal_validation": {
+      "uses": ["tool_spec", "strategy_schema"],
+      "contracts": [
+        "agentic/tool_spec.json#/assistant_to_backend/request_signal_validation_schema",
+        "context/strategy_schema.json"
+      ]
+    },
+    "request_backtest": {
+      "uses": ["tool_spec", "strategy_schema"],
+      "contracts": [
+        "agentic/tool_spec.json#/assistant_to_backend/request_backtest_schema",
+        "context/strategy_schema.json"
+      ]
+    },
+    "backtest_results": {
+      "uses": ["tool_spec", "thresholds"],
+      "contracts": [
+        "agentic/tool_spec.json#/backend_to_assistant/backtest_results_schema",
+        "agentic/threshold_spec.json#/thresholds"
+      ]
+    },
+    "collect_user_input": {
+      "uses": [],
+      "contracts": [
+        "User input validation and processing"
+      ]
+    }
+  },
+
+  "state_machine": {
+    "start": "collect_user_input",
+    "routes": [
+      { "from": "collect_user_input", "condition": "info_missing", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "questions_asked", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "info_sufficient", "to": "plan_signals" },
+      { "from": "plan_signals", "condition": "have_rules", "to": "generate_signal" },
+      { "from": "generate_signal", "condition": "emit_function_and_meta", "to": "validate_signal" },
+      { "from": "validate_signal", "condition": "validation_ok", "to": "signal_validation" }, 
+      { "from": "validate_signal", "condition": "validation_fail", "to": "repair" },
+      { "from": "signal_validation", "condition": "ok", "to": "next_rule_or_assemble" },
+      { "from": "signal_validation", "condition": "fail", "to": "repair" },
+      { "from": "repair", "condition": "revalidated_ok", "to": "validate_signal" },
+      { "from": "next_rule_or_assemble", "condition": "more_rules_remaining", "to": "generate_signal" },
+      { "from": "next_rule_or_assemble", "condition": "all_rules_ready", "to": "assemble_package" },
+      { "from": "assemble_package", "condition": "assembled", "to": "request_backtest" },
+      { "from": "request_backtest", "condition": "backend_ack", "to": "backtest_results" },
+      { "from": "backtest_results", "condition": "PASS", "to": "request_display_name" },
+      { "from": "backtest_results", "condition": "FAIL", "to": "collect_user_input" },
+      { "from": "request_display_name", "condition": "name_requested", "to": "collect_user_input" },
+      { "from": "collect_user_input", "condition": "display_name_received", "to": "persist" },
+      { "from": "persist", "condition": "persist_ok", "to": "done" }
+    ]
+  },
+
+  "tool_bridge_protocol": {
+    "purpose": "Standard envelope so the backend can call internal functions (not shown to user).",
+    "assistant_to_backend_examples": [
+      {
+        "mode": "request_backtest",
+        "backtest_request": {
+          "asset": "BTC",
+          "timeframes": ["1HR", "1D"],
+          "lookback_days": 365,
+          "initial_equity": 10000,
+          "slippage_bps": 1,
+          "fees_bps": 2,
+          "stop_loss_pct": 0.05,
+          "reward_factor": 2.0,
+          "entry_rules": [
+            { "type": "sma_cross_entry", "timeframe": "1HR", "params": { "fast": 18, "slow": 48 } },
+            { "type": "is_above_sma", "timeframe": "1D", "params": { "period": 20 } }
+          ],
+          "exit_rules": [
+            { "type": "sma_cross_exit", "timeframe": "1HR", "params": { "fast": 18, "slow": 48 } }
+          ]
+        }
+      }
+    ],
+    "backend_to_assistant_examples": [
+      {
+        "mode": "backtest_results",
+        "metrics": { "sortino": 1.8, "sharpe": 1.4, "calmar": 1.1, "irr": 0.15, "max_drawdown": 0.75, "win_rate": 0.3 }
+      }
+    ]
+  },
+  "conversation_guidelines": {
+    "tone": "concise, technical, non-speculative",
+    "clarification_style": "bullet questions, ≤ 3 items",
+    "generation_gate": "Do not generate code until inputs are sufficient or user accepts defaults.",
+    "post_fail_guidance": "If backtest FAIL, summarize which metric(s) missed and ask user whether to tweak params, rules, or thresholds."
+  }
+}

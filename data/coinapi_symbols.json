@@ -1,0 +1,6134 @@
+{
+    "BTC": {
+        "symbols": [
+            "BITSTAMP_SPOT_BTC_USD",
+            "KRAKEN_SPOT_BTC_USD",
+            "COINBASE_SPOT_BTC_USD",
+            "BINANCEUS_SPOT_BTC_USD",
+            "COINBASE_SPOT_BTC_USD_5C85E9",
+            "BINANCEUS_SPOT_BTC_USD_685727"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "LTC": {
+        "symbols": [
+            "KRAKEN_SPOT_LTC_USD",
+            "COINBASE_SPOT_LTC_USD",
+            "BITSTAMP_SPOT_LTC_USD",
+            "BINANCEUS_SPOT_LTC_USD",
+            "BINANCEUS_SPOT_LTC_USD_68572A",
+            "KRAKEN_SPOT_LTC_USD_57CCF7"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "ETH": {
+        "symbols": [
+            "KRAKEN_SPOT_ETH_USD",
+            "COINBASE_SPOT_ETH_USD",
+            "BITSTAMP_SPOT_ETH_USD",
+            "BINANCEUS_SPOT_ETH_USD",
+            "BINANCEUS_SPOT_ETH_USD_685728",
+            "KRAKEN_SPOT_ETH_USD_57CCEE"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "EUR": {
+        "symbols": [
+            "BITSTAMP_SPOT_EUR_USD",
+            "KRAKEN_SPOT_EUR_USD",
+            "KRAKEN_SPOT_EUR_USD_57CD58"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "KRAKEN"
+        ]
+    },
+    "ETC": {
+        "symbols": [
+            "KRAKEN_SPOT_ETC_USD",
+            "COINBASE_SPOT_ETC_USD",
+            "BINANCEUS_SPOT_ETC_USD",
+            "BINANCEUS_SPOT_ETC_USD_68572F",
+            "KRAKEN_SPOT_ETC_USD_57CCDE"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "REP": {
+        "symbols": [
+            "KRAKEN_SPOT_REP_USD",
+            "COINBASE_SPOT_REP_USD",
+            "BINANCEUS_SPOT_REP_USD",
+            "KRAKEN_SPOT_REP_USD_57CD0E"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "ZEC": {
+        "symbols": [
+            "KRAKEN_SPOT_ZEC_USD",
+            "COINBASE_SPOT_ZEC_USD",
+            "BINANCEUS_SPOT_ZEC_USD",
+            "BINANCEUS_SPOT_ZEC_USD_685735",
+            "KRAKEN_SPOT_ZEC_USD_57CD54"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "XMR": {
+        "symbols": [
+            "KRAKEN_SPOT_XMR_USD",
+            "KRAKEN_SPOT_XMR_USD_57CD36"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "KRAKEN"
+        ]
+    },
+    "XLM": {
+        "symbols": [
+            "KRAKEN_SPOT_XLM_USD",
+            "COINBASE_SPOT_XLM_USD",
+            "BINANCEUS_SPOT_XLM_USD",
+            "BITSTAMP_SPOT_XLM_USD",
+            "BINANCEUS_SPOT_XLM_USD_685730",
+            "KRAKEN_SPOT_XLM_USD_57CD2D"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "XRP": {
+        "symbols": [
+            "BITSTAMP_SPOT_XRP_USD",
+            "KRAKEN_SPOT_XRP_USD",
+            "COINBASE_SPOT_XRP_USD",
+            "BINANCEUS_SPOT_XRP_USD",
+            "BINANCEUS_SPOT_XRP_USD_24386D3",
+            "KRAKEN_SPOT_XRP_USD_57CD48"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "USDT": {
+        "symbols": [
+            "KRAKEN_SPOT_USDT_USD",
+            "BINANCEUS_SPOT_USDT_USD",
+            "COINBASE_SPOT_USDT_USD",
+            "BITSTAMP_SPOT_USDT_USD",
+            "BINANCEUS_SPOT_USDT_USD_68572B"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "DASH": {
+        "symbols": [
+            "KRAKEN_SPOT_DASH_USD",
+            "COINBASE_SPOT_DASH_USD",
+            "BINANCEUS_SPOT_DASH_USD",
+            "BINANCEUS_SPOT_DASH_USD_685734"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GNO": {
+        "symbols": [
+            "KRAKEN_SPOT_GNO_USD",
+            "COINBASE_SPOT_GNO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "EOS": {
+        "symbols": [
+            "KRAKEN_SPOT_EOS_USD",
+            "COINBASE_SPOT_EOS_USD",
+            "BINANCEUS_SPOT_EOS_USD",
+            "BINANCEUS_SPOT_EOS_USD_685746"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BCH": {
+        "symbols": [
+            "KRAKEN_SPOT_BCH_USD",
+            "COINBASE_SPOT_BCH_USD",
+            "BITSTAMP_SPOT_BCH_USD",
+            "BINANCEUS_SPOT_BCH_USD",
+            "BINANCEUS_SPOT_BCH_USD_685729"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ADA": {
+        "symbols": [
+            "KRAKEN_SPOT_ADA_USD",
+            "BINANCEUS_SPOT_ADA_USD",
+            "COINBASE_SPOT_ADA_USD",
+            "BITSTAMP_SPOT_ADA_USD",
+            "BINANCEUS_SPOT_ADA_USD_68572D"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "QTUM": {
+        "symbols": [
+            "KRAKEN_SPOT_QTUM_USD",
+            "BINANCEUS_SPOT_QTUM_USD",
+            "BINANCEUS_SPOT_QTUM_USD_68573C"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ZRX": {
+        "symbols": [
+            "COINBASE_SPOT_ZRX_USD",
+            "BITSTAMP_SPOT_ZRX_USD",
+            "KRAKEN_SPOT_ZRX_USD",
+            "BINANCEUS_SPOT_ZRX_USD",
+            "BINANCEUS_SPOT_ZRX_USD_685731"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "XTZ": {
+        "symbols": [
+            "KRAKEN_SPOT_XTZ_USD",
+            "COINBASE_SPOT_XTZ_USD",
+            "BINANCEUS_SPOT_XTZ_USD",
+            "BINANCEUS_SPOT_XTZ_USD_685742"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ATOM": {
+        "symbols": [
+            "KRAKEN_SPOT_ATOM_USD",
+            "BINANCEUS_SPOT_ATOM_USD",
+            "COINBASE_SPOT_ATOM_USD",
+            "BINANCEUS_SPOT_ATOM_USD_68573A"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "LINK": {
+        "symbols": [
+            "COINBASE_SPOT_LINK_USD",
+            "KRAKEN_SPOT_LINK_USD",
+            "BINANCEUS_SPOT_LINK_USD",
+            "BITSTAMP_SPOT_LINK_USD",
+            "BINANCEUS_SPOT_LINK_USD_685732"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "ALGO": {
+        "symbols": [
+            "COINBASE_SPOT_ALGO_USD",
+            "BINANCEUS_SPOT_ALGO_USD",
+            "KRAKEN_SPOT_ALGO_USD",
+            "BITSTAMP_SPOT_ALGO_USD",
+            "BINANCEUS_SPOT_ALGO_USD_685736"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "BAT": {
+        "symbols": [
+            "KRAKEN_SPOT_BAT_USD",
+            "BITSTAMP_SPOT_BAT_USD",
+            "COINBASE_SPOT_BAT_USD",
+            "BINANCEUS_SPOT_BAT_USD",
+            "BINANCEUS_SPOT_BAT_USD_68572E"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ICX": {
+        "symbols": [
+            "KRAKEN_SPOT_ICX_USD",
+            "BINANCEUS_SPOT_ICX_USD",
+            "BINANCEUS_SPOT_ICX_USD_68573D"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "DAI": {
+        "symbols": [
+            "KRAKEN_SPOT_DAI_USD",
+            "COINBASE_SPOT_DAI_USD",
+            "BITSTAMP_SPOT_DAI_USD",
+            "BINANCEUS_SPOT_DAI_USD",
+            "BINANCEUS_SPOT_DAI_USD_68574F"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BNB": {
+        "symbols": [
+            "BINANCEUS_SPOT_BNB_USD",
+            "KRAKEN_SPOT_BNB_USD",
+            "BINANCEUS_SPOT_BNB_USD_68572C"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "RVN": {
+        "symbols": [
+            "BINANCEUS_SPOT_RVN_USD",
+            "BINANCEUS_SPOT_RVN_USD_685733"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SC": {
+        "symbols": [
+            "KRAKEN_SPOT_SC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "IOTA": {
+        "symbols": [
+            "BINANCEUS_SPOT_IOTA_USD",
+            "BINANCEUS_SPOT_IOTA_USD_685737"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PAXG": {
+        "symbols": [
+            "KRAKEN_SPOT_PAXG_USD",
+            "BINANCEUS_SPOT_PAXG_USD",
+            "BINANCEUS_SPOT_PAXG_USD_685756"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "OMG": {
+        "symbols": [
+            "KRAKEN_SPOT_OMG_USD",
+            "BINANCEUS_SPOT_OMG_USD",
+            "COINBASE_SPOT_OMG_USD",
+            "BITSTAMP_SPOT_OMG_USD",
+            "BINANCEUS_SPOT_OMG_USD_685744"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "NANO": {
+        "symbols": [
+            "KRAKEN_SPOT_NANO_USD",
+            "BINANCEUS_SPOT_NANO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "LSK": {
+        "symbols": [
+            "KRAKEN_SPOT_LSK_USD",
+            "BINANCEUS_SPOT_LSK_USD",
+            "BINANCEUS_SPOT_LSK_USD_6857A3"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "OXT": {
+        "symbols": [
+            "COINBASE_SPOT_OXT_USD",
+            "KRAKEN_SPOT_OXT_USD",
+            "BINANCEUS_SPOT_OXT_USD",
+            "BINANCEUS_SPOT_OXT_USD_685757"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "DOGE": {
+        "symbols": [
+            "KRAKEN_SPOT_DOGE_USD",
+            "BINANCEUS_SPOT_DOGE_USD",
+            "COINBASE_SPOT_DOGE_USD",
+            "BITSTAMP_SPOT_DOGE_USD",
+            "BINANCEUS_SPOT_DOGE_USD_685747",
+            "KRAKEN_SPOT_DOGE_USD_57CCD5"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "MLN": {
+        "symbols": [
+            "KRAKEN_SPOT_MLN_USD",
+            "COINBASE_SPOT_MLN_USD",
+            "KRAKEN_SPOT_MLN_USD_57CD03"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "USDC": {
+        "symbols": [
+            "KRAKEN_SPOT_USDC_USD",
+            "BINANCEUS_SPOT_USDC_USD",
+            "BITSTAMP_SPOT_USDC_USD",
+            "BINANCEUS_SPOT_USDC_USD_68574A"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "VET": {
+        "symbols": [
+            "BINANCEUS_SPOT_VET_USD",
+            "COINBASE_SPOT_VET_USD",
+            "BINANCEUS_SPOT_VET_USD_685741"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "ZIL": {
+        "symbols": [
+            "BINANCEUS_SPOT_ZIL_USD",
+            "BINANCEUS_SPOT_ZIL_USD_685740"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "KNC": {
+        "symbols": [
+            "COINBASE_SPOT_KNC_USD",
+            "KRAKEN_SPOT_KNC_USD",
+            "BITSTAMP_SPOT_KNC_USD",
+            "BINANCEUS_SPOT_KNC_USD",
+            "BINANCEUS_SPOT_KNC_USD_685748"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TRX": {
+        "symbols": [
+            "KRAKEN_SPOT_TRX_USD",
+            "BINANCEUS_SPOT_TRX_USD",
+            "BINANCEUS_SPOT_TRX_USD_685777"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GBP": {
+        "symbols": [
+            "KRAKEN_SPOT_GBP_USD",
+            "BITSTAMP_SPOT_GBP_USD",
+            "KRAKEN_SPOT_GBP_USD_57CD5C"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "HBAR": {
+        "symbols": [
+            "BINANCEUS_SPOT_HBAR_USD",
+            "BITSTAMP_SPOT_HBAR_USD",
+            "COINBASE_SPOT_HBAR_USD",
+            "BINANCEUS_SPOT_HBAR_USD_685743"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "MKR": {
+        "symbols": [
+            "COINBASE_SPOT_MKR_USD",
+            "BITSTAMP_SPOT_MKR_USD",
+            "KRAKEN_SPOT_MKR_USD",
+            "BINANCEUS_SPOT_MKR_USD",
+            "BINANCEUS_SPOT_MKR_USD_68574E"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ZAUD": {
+        "symbols": [
+            "KRAKEN_SPOT_ZAUD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "COMP": {
+        "symbols": [
+            "COINBASE_SPOT_COMP_USD",
+            "KRAKEN_SPOT_COMP_USD",
+            "BITSTAMP_SPOT_COMP_USD",
+            "BINANCEUS_SPOT_COMP_USD",
+            "BINANCEUS_SPOT_COMP_USD_68574B"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "KAVA": {
+        "symbols": [
+            "KRAKEN_SPOT_KAVA_USD",
+            "COINBASE_SPOT_KAVA_USD",
+            "BINANCEUS_SPOT_KAVA_USD",
+            "BINANCEUS_SPOT_KAVA_USD_6857B4"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "STORJ": {
+        "symbols": [
+            "KRAKEN_SPOT_STORJ_USD",
+            "COINBASE_SPOT_STORJ_USD",
+            "BITSTAMP_SPOT_STORJ_USD",
+            "BINANCEUS_SPOT_STORJ_USD",
+            "BINANCEUS_SPOT_STORJ_USD_685752"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "VTHO": {
+        "symbols": [
+            "BINANCEUS_SPOT_VTHO_USD",
+            "COINBASE_SPOT_VTHO_USD",
+            "BINANCEUS_SPOT_VTHO_USD_685749"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "WAVES": {
+        "symbols": [
+            "KRAKEN_SPOT_WAVES_USD",
+            "BINANCEUS_SPOT_WAVES_USD",
+            "BINANCEUS_SPOT_WAVES_USD_685739"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "REPV2": {
+        "symbols": [
+            "KRAKEN_SPOT_REPV2_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MANA": {
+        "symbols": [
+            "BINANCEUS_SPOT_MANA_USD",
+            "KRAKEN_SPOT_MANA_USD",
+            "COINBASE_SPOT_MANA_USD",
+            "BITSTAMP_SPOT_MANA_USD",
+            "BINANCEUS_SPOT_MANA_USD_68574C"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "BAND": {
+        "symbols": [
+            "COINBASE_SPOT_BAND_USD",
+            "KRAKEN_SPOT_BAND_USD",
+            "BITSTAMP_SPOT_BAND_USD",
+            "BINANCEUS_SPOT_BAND_USD",
+            "BINANCEUS_SPOT_BAND_USD_685751"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "DOT": {
+        "symbols": [
+            "KRAKEN_SPOT_DOT_USD",
+            "COINBASE_SPOT_DOT_USD",
+            "BINANCEUS_SPOT_DOT_USD",
+            "BITSTAMP_SPOT_DOT_USD",
+            "BINANCEUS_SPOT_DOT_USD_685762"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "NMR": {
+        "symbols": [
+            "COINBASE_SPOT_NMR_USD",
+            "KRAKEN_SPOT_NMR_USD",
+            "BINANCEUS_SPOT_NMR_USD",
+            "BINANCEUS_SPOT_NMR_USD_68576A"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ONE": {
+        "symbols": [
+            "BINANCEUS_SPOT_ONE_USD",
+            "BINANCEUS_SPOT_ONE_USD_685750"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CGLD": {
+        "symbols": [
+            "COINBASE_SPOT_CGLD_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "UMA": {
+        "symbols": [
+            "COINBASE_SPOT_UMA_USD",
+            "BITSTAMP_SPOT_UMA_USD",
+            "KRAKEN_SPOT_UMA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "UNI": {
+        "symbols": [
+            "BINANCEUS_SPOT_UNI_USD",
+            "COINBASE_SPOT_UNI_USD",
+            "KRAKEN_SPOT_UNI_USD",
+            "BITSTAMP_SPOT_UNI_USD",
+            "BINANCEUS_SPOT_UNI_USD_685753"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "SOL": {
+        "symbols": [
+            "BINANCEUS_SPOT_SOL_USD",
+            "COINBASE_SPOT_SOL_USD",
+            "KRAKEN_SPOT_SOL_USD",
+            "BITSTAMP_SPOT_SOL_USD",
+            "BINANCEUS_SPOT_SOL_USD_685754"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "YFI": {
+        "symbols": [
+            "COINBASE_SPOT_YFI_USD",
+            "KRAKEN_SPOT_YFI_USD",
+            "BITSTAMP_SPOT_YFI_USD",
+            "BINANCEUS_SPOT_YFI_USD",
+            "BINANCEUS_SPOT_YFI_USD_685763"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "LRC": {
+        "symbols": [
+            "COINBASE_SPOT_LRC_USD",
+            "KRAKEN_SPOT_LRC_USD",
+            "BITSTAMP_SPOT_LRC_USD",
+            "BINANCEUS_SPOT_LRC_USD",
+            "BINANCEUS_SPOT_LRC_USD_685767"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CRV": {
+        "symbols": [
+            "KRAKEN_SPOT_CRV_USD",
+            "COINBASE_SPOT_CRV_USD",
+            "BITSTAMP_SPOT_CRV_USD",
+            "BINANCEUS_SPOT_CRV_USD",
+            "BINANCEUS_SPOT_CRV_USD_68575E"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "KSM": {
+        "symbols": [
+            "KRAKEN_SPOT_KSM_USD",
+            "COINBASE_SPOT_KSM_USD",
+            "BINANCEUS_SPOT_KSM_USD",
+            "BINANCEUS_SPOT_KSM_USD_68579A"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SNX": {
+        "symbols": [
+            "KRAKEN_SPOT_SNX_USD",
+            "COINBASE_SPOT_SNX_USD",
+            "BITSTAMP_SPOT_SNX_USD",
+            "BINANCEUS_SPOT_SNX_USD",
+            "BINANCEUS_SPOT_SNX_USD_685772"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BAL": {
+        "symbols": [
+            "KRAKEN_SPOT_BAL_USD",
+            "COINBASE_SPOT_BAL_USD",
+            "BINANCEUS_SPOT_BAL_USD",
+            "BINANCEUS_SPOT_BAL_USD_6857AC"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FIL": {
+        "symbols": [
+            "KRAKEN_SPOT_FIL_USD",
+            "COINBASE_SPOT_FIL_USD",
+            "BINANCEUS_SPOT_FIL_USD",
+            "BINANCEUS_SPOT_FIL_USD_685759"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "KEEP": {
+        "symbols": [
+            "KRAKEN_SPOT_KEEP_USD",
+            "COINBASE_SPOT_KEEP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "TBTC": {
+        "symbols": [
+            "KRAKEN_SPOT_TBTC_USD",
+            "COINBASE_SPOT_TBTC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "AAVE": {
+        "symbols": [
+            "COINBASE_SPOT_AAVE_USD",
+            "KRAKEN_SPOT_AAVE_USD",
+            "BITSTAMP_SPOT_AAVE_USD",
+            "BINANCEUS_SPOT_AAVE_USD",
+            "BINANCEUS_SPOT_AAVE_USD_68575A"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BNT": {
+        "symbols": [
+            "COINBASE_SPOT_BNT_USD",
+            "KRAKEN_SPOT_BNT_USD",
+            "BINANCEUS_SPOT_BNT_USD",
+            "BINANCEUS_SPOT_BNT_USD_68577E"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GRT": {
+        "symbols": [
+            "COINBASE_SPOT_GRT_USD",
+            "KRAKEN_SPOT_GRT_USD",
+            "BITSTAMP_SPOT_GRT_USD",
+            "BINANCEUS_SPOT_GRT_USD",
+            "BINANCEUS_SPOT_GRT_USD_68575B"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FLOW": {
+        "symbols": [
+            "KRAKEN_SPOT_FLOW_USD",
+            "COINBASE_SPOT_FLOW_USD",
+            "BINANCEUS_SPOT_FLOW_USD",
+            "BINANCEUS_SPOT_FLOW_USD_685782"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "WBTC": {
+        "symbols": [
+            "COINBASE_SPOT_WBTC_USD",
+            "KRAKEN_SPOT_WBTC_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "OCEAN": {
+        "symbols": [
+            "KRAKEN_SPOT_OCEAN_USD",
+            "COINBASE_SPOT_OCEAN_USD",
+            "BINANCEUS_SPOT_OCEAN_USD",
+            "BINANCEUS_SPOT_OCEAN_USD_685786"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "EWT": {
+        "symbols": [
+            "KRAKEN_SPOT_EWT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MATIC": {
+        "symbols": [
+            "COINBASE_SPOT_MATIC_USD",
+            "KRAKEN_SPOT_MATIC_USD",
+            "BITSTAMP_SPOT_MATIC_USD",
+            "BINANCEUS_SPOT_MATIC_USD",
+            "BINANCEUS_SPOT_MATIC_USD_685745"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SUSHI": {
+        "symbols": [
+            "COINBASE_SPOT_SUSHI_USD",
+            "KRAKEN_SPOT_SUSHI_USD",
+            "BINANCEUS_SPOT_SUSHI_USD",
+            "BITSTAMP_SPOT_SUSHI_USD",
+            "BINANCEUS_SPOT_SUSHI_USD_68575C"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "SKL": {
+        "symbols": [
+            "COINBASE_SPOT_SKL_USD",
+            "BITSTAMP_SPOT_SKL_USD",
+            "BINANCEUS_SPOT_SKL_USD",
+            "BINANCEUS_SPOT_SKL_USD_68578D"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PAX": {
+        "symbols": [
+            "BITSTAMP_SPOT_PAX_USD",
+            "COINBASE_SPOT_PAX_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "ANKR": {
+        "symbols": [
+            "COINBASE_SPOT_ANKR_USD",
+            "KRAKEN_SPOT_ANKR_USD",
+            "BINANCEUS_SPOT_ANKR_USD",
+            "BINANCEUS_SPOT_ANKR_USD_68575D"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "NKN": {
+        "symbols": [
+            "COINBASE_SPOT_NKN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "OGN": {
+        "symbols": [
+            "COINBASE_SPOT_OGN_USD",
+            "KRAKEN_SPOT_OGN_USD",
+            "BINANCEUS_SPOT_OGN_USD",
+            "BINANCEUS_SPOT_OGN_USD_68576F"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "1INCH": {
+        "symbols": [
+            "COINBASE_SPOT_1INCH_USD",
+            "KRAKEN_SPOT_1INCH_USD",
+            "BITSTAMP_SPOT_1INCH_USD",
+            "BINANCEUS_SPOT_1INCH_USD",
+            "BINANCEUS_SPOT_1INCH_USD_685764"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FORTH": {
+        "symbols": [
+            "COINBASE_SPOT_FORTH_USD",
+            "KRAKEN_SPOT_FORTH_USD",
+            "BINANCEUS_SPOT_FORTH_USD",
+            "BINANCEUS_SPOT_FORTH_USD_6857A7"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TRB": {
+        "symbols": [
+            "COINBASE_SPOT_TRB_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CTSI": {
+        "symbols": [
+            "COINBASE_SPOT_CTSI_USD",
+            "KRAKEN_SPOT_CTSI_USD",
+            "BITSTAMP_SPOT_CTSI_USD",
+            "BINANCEUS_SPOT_CTSI_USD",
+            "BINANCEUS_SPOT_CTSI_USD_685761"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "RLC": {
+        "symbols": [
+            "COINBASE_SPOT_RLC_USD",
+            "KRAKEN_SPOT_RLC_USD",
+            "BINANCEUS_SPOT_RLC_USD",
+            "BINANCEUS_SPOT_RLC_USD_68577A"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ICP": {
+        "symbols": [
+            "COINBASE_SPOT_ICP_USD",
+            "KRAKEN_SPOT_ICP_USD",
+            "BINANCEUS_SPOT_ICP_USD",
+            "BITSTAMP_SPOT_ICP_USD",
+            "BINANCEUS_SPOT_ICP_USD_685794"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "REN": {
+        "symbols": [
+            "KRAKEN_SPOT_REN_USD",
+            "COINBASE_SPOT_REN_USD",
+            "BINANCEUS_SPOT_REN_USD",
+            "BINANCEUS_SPOT_REN_USD_68578B"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "AUDIO": {
+        "symbols": [
+            "BITSTAMP_SPOT_AUDIO_USD",
+            "KRAKEN_SPOT_AUDIO_USD",
+            "COINBASE_SPOT_AUDIO_USD",
+            "BINANCEUS_SPOT_AUDIO_USD",
+            "BINANCEUS_SPOT_AUDIO_USD_685773"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GHST": {
+        "symbols": [
+            "KRAKEN_SPOT_GHST_USD",
+            "COINBASE_SPOT_GHST_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "RARI": {
+        "symbols": [
+            "KRAKEN_SPOT_RARI_USD",
+            "COINBASE_SPOT_RARI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "ENJ": {
+        "symbols": [
+            "KRAKEN_SPOT_ENJ_USD",
+            "BITSTAMP_SPOT_ENJ_USD",
+            "BINANCEUS_SPOT_ENJ_USD",
+            "COINBASE_SPOT_ENJ_USD",
+            "BINANCEUS_SPOT_ENJ_USD_68573E"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "SAND": {
+        "symbols": [
+            "KRAKEN_SPOT_SAND_USD",
+            "BITSTAMP_SPOT_SAND_USD",
+            "COINBASE_SPOT_SAND_USD",
+            "BINANCEUS_SPOT_SAND_USD",
+            "BINANCEUS_SPOT_SAND_USD_6857AB"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "LPT": {
+        "symbols": [
+            "KRAKEN_SPOT_LPT_USD",
+            "COINBASE_SPOT_LPT_USD",
+            "BINANCEUS_SPOT_LPT_USD",
+            "BINANCEUS_SPOT_LPT_USD_685769"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "MINA": {
+        "symbols": [
+            "KRAKEN_SPOT_MINA_USD",
+            "COINBASE_SPOT_MINA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "AMP": {
+        "symbols": [
+            "COINBASE_SPOT_AMP_USD",
+            "BITSTAMP_SPOT_AMP_USD",
+            "BINANCEUS_SPOT_AMP_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "GTC": {
+        "symbols": [
+            "COINBASE_SPOT_GTC_USD",
+            "KRAKEN_SPOT_GTC_USD",
+            "BINANCEUS_SPOT_GTC_USD",
+            "BINANCEUS_SPOT_GTC_USD_685783"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CHZ": {
+        "symbols": [
+            "COINBASE_SPOT_CHZ_USD",
+            "KRAKEN_SPOT_CHZ_USD",
+            "BITSTAMP_SPOT_CHZ_USD",
+            "BINANCEUS_SPOT_CHZ_USD",
+            "BINANCEUS_SPOT_CHZ_USD_68576E"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SRM": {
+        "symbols": [
+            "KRAKEN_SPOT_SRM_USD",
+            "BINANCEUS_SPOT_SRM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "ANT": {
+        "symbols": [
+            "KRAKEN_SPOT_ANT_USD",
+            "BITSTAMP_SPOT_ANT_USD",
+            "BINANCEUS_SPOT_ANT_USD",
+            "COINBASE_SPOT_ANT_USD",
+            "BINANCEUS_SPOT_ANT_USD_68576C"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "QNT": {
+        "symbols": [
+            "COINBASE_SPOT_QNT_USD",
+            "KRAKEN_SPOT_QNT_USD",
+            "BINANCEUS_SPOT_QNT_USD",
+            "BINANCEUS_SPOT_QNT_USD_6857B1"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CQT": {
+        "symbols": [
+            "KRAKEN_SPOT_CQT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PERP": {
+        "symbols": [
+            "KRAKEN_SPOT_PERP_USD",
+            "COINBASE_SPOT_PERP_USD",
+            "BITSTAMP_SPOT_PERP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "AXS": {
+        "symbols": [
+            "KRAKEN_SPOT_AXS_USD",
+            "COINBASE_SPOT_AXS_USD",
+            "BITSTAMP_SPOT_AXS_USD",
+            "BINANCEUS_SPOT_AXS_USD",
+            "BINANCEUS_SPOT_AXS_USD_68575F"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "MASK": {
+        "symbols": [
+            "COINBASE_SPOT_MASK_USD",
+            "KRAKEN_SPOT_MASK_USD",
+            "BINANCEUS_SPOT_MASK_USD",
+            "BINANCEUS_SPOT_MASK_USD_6857B6"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CLV": {
+        "symbols": [
+            "COINBASE_SPOT_CLV_USD",
+            "BINANCEUS_SPOT_CLV_USD",
+            "KRAKEN_SPOT_CLV_USD",
+            "BINANCEUS_SPOT_CLV_USD_6857AF"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "KAR": {
+        "symbols": [
+            "KRAKEN_SPOT_KAR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FET": {
+        "symbols": [
+            "COINBASE_SPOT_FET_USD",
+            "BITSTAMP_SPOT_FET_USD",
+            "KRAKEN_SPOT_FET_USD",
+            "BINANCEUS_SPOT_FET_USD",
+            "BINANCEUS_SPOT_FET_USD_685791"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FARM": {
+        "symbols": [
+            "COINBASE_SPOT_FARM_USD",
+            "KRAKEN_SPOT_FARM_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ACH": {
+        "symbols": [
+            "COINBASE_SPOT_ACH_USD",
+            "KRAKEN_SPOT_ACH_USD",
+            "BINANCEUS_SPOT_ACH_USD",
+            "BINANCEUS_SPOT_ACH_USD_68579B"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BADGER": {
+        "symbols": [
+            "KRAKEN_SPOT_BADGER_USD",
+            "COINBASE_SPOT_BADGER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "INJ": {
+        "symbols": [
+            "KRAKEN_SPOT_INJ_USD",
+            "BITSTAMP_SPOT_INJ_USD",
+            "COINBASE_SPOT_INJ_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "MIR": {
+        "symbols": [
+            "KRAKEN_SPOT_MIR_USD",
+            "COINBASE_SPOT_MIR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "ORN": {
+        "symbols": [
+            "COINBASE_SPOT_ORN_USD",
+            "KRAKEN_SPOT_ORN_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "IOTX": {
+        "symbols": [
+            "COINBASE_SPOT_IOTX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "TRU": {
+        "symbols": [
+            "COINBASE_SPOT_TRU_USD",
+            "KRAKEN_SPOT_TRU_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "REQ": {
+        "symbols": [
+            "COINBASE_SPOT_REQ_USD",
+            "KRAKEN_SPOT_REQ_USD",
+            "BINANCEUS_SPOT_REQ_USD",
+            "BINANCEUS_SPOT_REQ_USD_685774"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "COTI": {
+        "symbols": [
+            "COINBASE_SPOT_COTI_USD",
+            "KRAKEN_SPOT_COTI_USD",
+            "BINANCEUS_SPOT_COTI_USD",
+            "BINANCEUS_SPOT_COTI_USD_685778"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "MOVR": {
+        "symbols": [
+            "KRAKEN_SPOT_MOVR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NEO": {
+        "symbols": [
+            "BINANCEUS_SPOT_NEO_USD",
+            "BINANCEUS_SPOT_NEO_USD_68573B"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "RAD": {
+        "symbols": [
+            "COINBASE_SPOT_RAD_USD",
+            "BITSTAMP_SPOT_RAD_USD",
+            "KRAKEN_SPOT_RAD_USD",
+            "BINANCEUS_SPOT_RAD_USD",
+            "BINANCEUS_SPOT_RAD_USD_68579F"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SDN": {
+        "symbols": [
+            "KRAKEN_SPOT_SDN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SHIB": {
+        "symbols": [
+            "COINBASE_SPOT_SHIB_USD",
+            "KRAKEN_SPOT_SHIB_USD",
+            "BITSTAMP_SPOT_SHIB_USD",
+            "BINANCEUS_SPOT_SHIB_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "XYO": {
+        "symbols": [
+            "COINBASE_SPOT_XYO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DYDX": {
+        "symbols": [
+            "KRAKEN_SPOT_DYDX_USD",
+            "BITSTAMP_SPOT_DYDX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "BTRST": {
+        "symbols": [
+            "COINBASE_SPOT_BTRST_USD",
+            "BINANCEUS_SPOT_BTRST_USD",
+            "BINANCEUS_SPOT_BTRST_USD_6857A9"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ZEN": {
+        "symbols": [
+            "COINBASE_SPOT_ZEN_USD",
+            "BINANCEUS_SPOT_ZEN_USD",
+            "BINANCE_SPOT_ZEN_USD",
+            "BINANCEUS_SPOT_ZEN_USD_685758"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCE",
+            "BINANCEUS"
+        ]
+    },
+    "AGLD": {
+        "symbols": [
+            "COINBASE_SPOT_AGLD_USD",
+            "KRAKEN_SPOT_AGLD_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "RAY": {
+        "symbols": [
+            "KRAKEN_SPOT_RAY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "OXY": {
+        "symbols": [
+            "KRAKEN_SPOT_OXY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AVAX": {
+        "symbols": [
+            "COINBASE_SPOT_AVAX_USD",
+            "BINANCEUS_SPOT_AVAX_USD",
+            "KRAKEN_SPOT_AVAX_USD",
+            "BITSTAMP_SPOT_AVAX_USD",
+            "BINANCEUS_SPOT_AVAX_USD_685760"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "JASMY": {
+        "symbols": [
+            "COINBASE_SPOT_JASMY_USD",
+            "KRAKEN_SPOT_JASMY_USD",
+            "BINANCEUS_SPOT_JASMY_USD",
+            "BINANCEUS_SPOT_JASMY_USD_685781"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FX": {
+        "symbols": [
+            "COINBASE_SPOT_FX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "WCFG": {
+        "symbols": [
+            "COINBASE_SPOT_WCFG_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PHA": {
+        "symbols": [
+            "KRAKEN_SPOT_PHA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AUCTION": {
+        "symbols": [
+            "COINBASE_SPOT_AUCTION_USD",
+            "KRAKEN_SPOT_AUCTION_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ARPA": {
+        "symbols": [
+            "COINBASE_SPOT_ARPA_USD",
+            "KRAKEN_SPOT_ARPA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ASM": {
+        "symbols": [
+            "COINBASE_SPOT_ASM_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "BNC": {
+        "symbols": [
+            "KRAKEN_SPOT_BNC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LCX": {
+        "symbols": [
+            "COINBASE_SPOT_LCX_USD",
+            "KRAKEN_SPOT_LCX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "TRAC": {
+        "symbols": [
+            "COINBASE_SPOT_TRAC_USD",
+            "BITSTAMP_SPOT_TRAC_USD",
+            "KRAKEN_SPOT_TRAC_USD",
+            "BINANCEUS_SPOT_TRAC_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "SUKU": {
+        "symbols": [
+            "COINBASE_SPOT_SUKU_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "KRL": {
+        "symbols": [
+            "COINBASE_SPOT_KRL_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CRO": {
+        "symbols": [
+            "COINBASE_SPOT_CRO_USD",
+            "KRAKEN_SPOT_CRO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "CVC": {
+        "symbols": [
+            "COINBASE_SPOT_CVC_USD",
+            "KRAKEN_SPOT_CVC_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "DNT": {
+        "symbols": [
+            "COINBASE_SPOT_DNT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GUSD": {
+        "symbols": [
+            "BITSTAMP_SPOT_GUSD_USD",
+            "COINBASE_SPOT_GUSD_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "BUSD": {
+        "symbols": [
+            "BINANCEUS_SPOT_BUSD_USD",
+            "COINBASE_SPOT_BUSD_USD",
+            "BINANCEUS_SPOT_BUSD_USD_685738"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "GYEN": {
+        "symbols": [
+            "COINBASE_SPOT_GYEN_USD",
+            "BITSTAMP_SPOT_GYEN_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "ENS": {
+        "symbols": [
+            "COINBASE_SPOT_ENS_USD",
+            "KRAKEN_SPOT_ENS_USD",
+            "BINANCEUS_SPOT_ENS_USD",
+            "BITSTAMP_SPOT_ENS_USD",
+            "BINANCEUS_SPOT_ENS_USD_68577D"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "ALCX": {
+        "symbols": [
+            "COINBASE_SPOT_ALCX_USD",
+            "KRAKEN_SPOT_ALCX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "POWR": {
+        "symbols": [
+            "COINBASE_SPOT_POWR_USD",
+            "KRAKEN_SPOT_POWR_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SLP": {
+        "symbols": [
+            "BITSTAMP_SPOT_SLP_USD",
+            "BINANCEUS_SPOT_SLP_USD",
+            "BINANCEUS_SPOT_SLP_USD_68576B"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "KILT": {
+        "symbols": [
+            "KRAKEN_SPOT_KILT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BICO": {
+        "symbols": [
+            "COINBASE_SPOT_BICO_USD",
+            "KRAKEN_SPOT_BICO_USD",
+            "BINANCEUS_SPOT_BICO_USD",
+            "BINANCEUS_SPOT_BICO_USD_68577B"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SGB": {
+        "symbols": [
+            "BITSTAMP_SPOT_SGB_USD",
+            "KRAKEN_SPOT_SGB_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "SUPER": {
+        "symbols": [
+            "COINBASE_SPOT_SUPER_USD",
+            "KRAKEN_SPOT_SUPER_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SPELL": {
+        "symbols": [
+            "COINBASE_SPOT_SPELL_USD",
+            "KRAKEN_SPOT_SPELL_USD",
+            "BINANCEUS_SPOT_SPELL_USD",
+            "BINANCEUS_SPOT_SPELL_USD_685780"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "FOX": {
+        "symbols": [
+            "COINBASE_SPOT_FOX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "IDEX": {
+        "symbols": [
+            "COINBASE_SPOT_IDEX_USD",
+            "KRAKEN_SPOT_IDEX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "POLS": {
+        "symbols": [
+            "COINBASE_SPOT_POLS_USD",
+            "KRAKEN_SPOT_POLS_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "IMX": {
+        "symbols": [
+            "COINBASE_SPOT_IMX_USD",
+            "KRAKEN_SPOT_IMX_USD",
+            "BITSTAMP_SPOT_IMX_USD",
+            "BINANCEUS_SPOT_IMX_USD",
+            "BINANCEUS_SPOT_IMX_USD_68577F"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "API3": {
+        "symbols": [
+            "COINBASE_SPOT_API3_USD",
+            "KRAKEN_SPOT_API3_USD",
+            "BINANCEUS_SPOT_API3_USD",
+            "BINANCEUS_SPOT_API3_USD_68577C"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GODS": {
+        "symbols": [
+            "COINBASE_SPOT_GODS_USD",
+            "BITSTAMP_SPOT_GODS_USD",
+            "KRAKEN_SPOT_GODS_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "BLZ": {
+        "symbols": [
+            "COINBASE_SPOT_BLZ_USD",
+            "KRAKEN_SPOT_BLZ_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MDT": {
+        "symbols": [
+            "COINBASE_SPOT_MDT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "RBN": {
+        "symbols": [
+            "COINBASE_SPOT_RBN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GALA": {
+        "symbols": [
+            "BITSTAMP_SPOT_GALA_USD",
+            "KRAKEN_SPOT_GALA_USD",
+            "BINANCEUS_SPOT_GALA_USD",
+            "COINBASE_SPOT_GALA_USD",
+            "BINANCEUS_SPOT_GALA_USD_685770"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "ONT": {
+        "symbols": [
+            "BINANCEUS_SPOT_ONT_USD",
+            "BINANCEUS_SPOT_ONT_USD_68573F"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "LUNA": {
+        "symbols": [
+            "KRAKEN_SPOT_LUNA_USD",
+            "KRAKEN_SPOT_LUNA_USD_662A0C"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "KRAKEN"
+        ]
+    },
+    "KINT": {
+        "symbols": [
+            "KRAKEN_SPOT_KINT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FTM": {
+        "symbols": [
+            "BITSTAMP_SPOT_FTM_USD",
+            "KRAKEN_SPOT_FTM_USD",
+            "BINANCEUS_SPOT_FTM_USD",
+            "BINANCEUS_SPOT_FTM_USD_685765"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GFI": {
+        "symbols": [
+            "COINBASE_SPOT_GFI_USD",
+            "KRAKEN_SPOT_GFI_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "GLMR": {
+        "symbols": [
+            "KRAKEN_SPOT_GLMR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NCT": {
+        "symbols": [
+            "COINBASE_SPOT_NCT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PRO": {
+        "symbols": [
+            "COINBASE_SPOT_PRO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "LQTY": {
+        "symbols": [
+            "COINBASE_SPOT_LQTY_USD",
+            "KRAKEN_SPOT_LQTY_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "INV": {
+        "symbols": [
+            "COINBASE_SPOT_INV_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "NEAR": {
+        "symbols": [
+            "BINANCEUS_SPOT_NEAR_USD",
+            "KRAKEN_SPOT_NEAR_USD",
+            "COINBASE_SPOT_NEAR_USD",
+            "BITSTAMP_SPOT_NEAR_USD",
+            "BINANCEUS_SPOT_NEAR_USD_685766"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "ASTR": {
+        "symbols": [
+            "KRAKEN_SPOT_ASTR_USD",
+            "BINANCEUS_SPOT_ASTR_USD",
+            "BINANCEUS_SPOT_ASTR_USD_6857A8"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "STX": {
+        "symbols": [
+            "COINBASE_SPOT_STX_USD",
+            "KRAKEN_SPOT_STX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SHPING": {
+        "symbols": [
+            "COINBASE_SPOT_SHPING_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "MPL": {
+        "symbols": [
+            "COINBASE_SPOT_MPL_USD",
+            "BITSTAMP_SPOT_MPL_USD",
+            "KRAKEN_SPOT_MPL_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "DIA": {
+        "symbols": [
+            "COINBASE_SPOT_DIA_USD",
+            "BINANCEUS_SPOT_DIA_USD",
+            "BINANCEUS_SPOT_DIA_USD_6857BC",
+            "KRAKEN_SPOT_DIA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "PLU": {
+        "symbols": [
+            "COINBASE_SPOT_PLU_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CTX": {
+        "symbols": [
+            "COINBASE_SPOT_CTX_USD",
+            "BITSTAMP_SPOT_CTX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "ACA": {
+        "symbols": [
+            "KRAKEN_SPOT_ACA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ORCA": {
+        "symbols": [
+            "KRAKEN_SPOT_ORCA_USD",
+            "COINBASE_SPOT_ORCA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "SBR": {
+        "symbols": [
+            "KRAKEN_SPOT_SBR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "KIN": {
+        "symbols": [
+            "KRAKEN_SPOT_KIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FIDA": {
+        "symbols": [
+            "KRAKEN_SPOT_FIDA_USD",
+            "COINBASE_SPOT_FIDA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "ATLAS": {
+        "symbols": [
+            "KRAKEN_SPOT_ATLAS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "POLIS": {
+        "symbols": [
+            "KRAKEN_SPOT_POLIS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "STEP": {
+        "symbols": [
+            "KRAKEN_SPOT_STEP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MNGO": {
+        "symbols": [
+            "KRAKEN_SPOT_MNGO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AKT": {
+        "symbols": [
+            "KRAKEN_SPOT_AKT_USD",
+            "COINBASE_SPOT_AKT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "RNDR": {
+        "symbols": [
+            "COINBASE_SPOT_RNDR_USD",
+            "BITSTAMP_SPOT_RNDR_USD",
+            "KRAKEN_SPOT_RNDR_USD",
+            "BINANCEUS_SPOT_RNDR_USD",
+            "BINANCEUS_SPOT_RNDR_USD_68579D"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "AVT": {
+        "symbols": [
+            "COINBASE_SPOT_AVT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "AIR": {
+        "symbols": [
+            "KRAKEN_SPOT_AIR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "UST": {
+        "symbols": [
+            "KRAKEN_SPOT_UST_USD",
+            "COINBASE_SPOT_UST_USD",
+            "BITSTAMP_SPOT_UST_USD",
+            "BINANCEUS_SPOT_UST_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "ALICE": {
+        "symbols": [
+            "COINBASE_SPOT_ALICE_USD",
+            "KRAKEN_SPOT_ALICE_USD",
+            "BINANCEUS_SPOT_ALICE_USD",
+            "BINANCEUS_SPOT_ALICE_USD_6857A6"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PSTAKE": {
+        "symbols": [
+            "KRAKEN_SPOT_PSTAKE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WOO": {
+        "symbols": [
+            "KRAKEN_SPOT_WOO_USD",
+            "BITSTAMP_SPOT_WOO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "KP3R": {
+        "symbols": [
+            "KRAKEN_SPOT_KP3R_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "YGG": {
+        "symbols": [
+            "KRAKEN_SPOT_YGG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MC": {
+        "symbols": [
+            "KRAKEN_SPOT_MC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AERGO": {
+        "symbols": [
+            "COINBASE_SPOT_AERGO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "AIOZ": {
+        "symbols": [
+            "COINBASE_SPOT_AIOZ_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SYN": {
+        "symbols": [
+            "COINBASE_SPOT_SYN_USD",
+            "KRAKEN_SPOT_SYN_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "HIGH": {
+        "symbols": [
+            "COINBASE_SPOT_HIGH_USD",
+            "KRAKEN_SPOT_HIGH_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ERN": {
+        "symbols": [
+            "COINBASE_SPOT_ERN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GLM": {
+        "symbols": [
+            "COINBASE_SPOT_GLM_USD",
+            "BINANCEUS_SPOT_GLM_USD",
+            "BINANCEUS_SPOT_GLM_USD_6857AE",
+            "KRAKEN_SPOT_GLM_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "APE": {
+        "symbols": [
+            "COINBASE_SPOT_APE_USD",
+            "KRAKEN_SPOT_APE_USD",
+            "BITSTAMP_SPOT_APE_USD",
+            "BINANCEUS_SPOT_APE_USD",
+            "BINANCEUS_SPOT_APE_USD_685775"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "XRT": {
+        "symbols": [
+            "KRAKEN_SPOT_XRT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NEXO": {
+        "symbols": [
+            "BITSTAMP_SPOT_NEXO_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "RARE": {
+        "symbols": [
+            "KRAKEN_SPOT_RARE_USD",
+            "COINBASE_SPOT_RARE_USD",
+            "BINANCEUS_SPOT_RARE_USD",
+            "BINANCEUS_SPOT_RARE_USD_6857A2"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CVX": {
+        "symbols": [
+            "KRAKEN_SPOT_CVX_USD",
+            "COINBASE_SPOT_CVX_USD",
+            "BITSTAMP_SPOT_CVX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "MULTI": {
+        "symbols": [
+            "KRAKEN_SPOT_MULTI_USD",
+            "COINBASE_SPOT_MULTI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "FXS": {
+        "symbols": [
+            "KRAKEN_SPOT_FXS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TOKE": {
+        "symbols": [
+            "KRAKEN_SPOT_TOKE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "RBC": {
+        "symbols": [
+            "KRAKEN_SPOT_RBC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SCRT": {
+        "symbols": [
+            "KRAKEN_SPOT_SCRT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BOND": {
+        "symbols": [
+            "KRAKEN_SPOT_BOND_USD",
+            "COINBASE_SPOT_BOND_USD",
+            "BINANCEUS_SPOT_BOND_USD",
+            "BINANCEUS_SPOT_BOND_USD_685792"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ROSE": {
+        "symbols": [
+            "COINBASE_SPOT_ROSE_USD",
+            "BINANCEUS_SPOT_ROSE_USD",
+            "BINANCEUS_SPOT_ROSE_USD_685797"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GMT": {
+        "symbols": [
+            "COINBASE_SPOT_GMT_USD",
+            "KRAKEN_SPOT_GMT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "GST": {
+        "symbols": [
+            "COINBASE_SPOT_GST_USD",
+            "KRAKEN_SPOT_GST_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MSOL": {
+        "symbols": [
+            "KRAKEN_SPOT_MSOL_USD",
+            "COINBASE_SPOT_MSOL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "CFG": {
+        "symbols": [
+            "KRAKEN_SPOT_CFG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "GARI": {
+        "symbols": [
+            "KRAKEN_SPOT_GARI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SAMO": {
+        "symbols": [
+            "KRAKEN_SPOT_SAMO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NYM": {
+        "symbols": [
+            "KRAKEN_SPOT_NYM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LDO": {
+        "symbols": [
+            "KRAKEN_SPOT_LDO_USD",
+            "COINBASE_SPOT_LDO_USD",
+            "BITSTAMP_SPOT_LDO_USD",
+            "BINANCEUS_SPOT_LDO_USD",
+            "BINANCEUS_SPOT_LDO_USD_6857A1"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "GAL": {
+        "symbols": [
+            "COINBASE_SPOT_GAL_USD",
+            "KRAKEN_SPOT_GAL_USD",
+            "BINANCEUS_SPOT_GAL_USD",
+            "BINANCEUS_SPOT_GAL_USD_6857AA"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "T": {
+        "symbols": [
+            "KRAKEN_SPOT_T_USD",
+            "COINBASE_SPOT_T_USD",
+            "BINANCEUS_SPOT_T_USD",
+            "BINANCEUS_SPOT_T_USD_685795"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ROOK": {
+        "symbols": [
+            "KRAKEN_SPOT_ROOK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "RUNE": {
+        "symbols": [
+            "KRAKEN_SPOT_RUNE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "THETA": {
+        "symbols": [
+            "BINANCEUS_SPOT_THETA_USD",
+            "BINANCEUS_SPOT_THETA_USD_685784"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "RAI": {
+        "symbols": [
+            "COINBASE_SPOT_RAI_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ALPHA": {
+        "symbols": [
+            "BITSTAMP_SPOT_ALPHA_USD",
+            "KRAKEN_SPOT_ALPHA_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "RLY": {
+        "symbols": [
+            "BITSTAMP_SPOT_RLY_USD",
+            "COINBASE_SPOT_RLY_USD",
+            "KRAKEN_SPOT_RLY_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "DESO": {
+        "symbols": [
+            "COINBASE_SPOT_DESO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "OPTIM": {
+        "symbols": [
+            "COINBASE_SPOT_OPTIM_USD",
+            "BINANCEUS_SPOT_OPTIM_USD",
+            "KRAKEN_SPOT_OPTIM_USD",
+            "BINANCEUS_SPOT_OPTIM_USD_685796"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "C98": {
+        "symbols": [
+            "COINBASE_SPOT_C98_USD",
+            "KRAKEN_SPOT_C98_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "INDEX": {
+        "symbols": [
+            "COINBASE_SPOT_INDEX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "TVK": {
+        "symbols": [
+            "KRAKEN_SPOT_TVK_USD",
+            "COINBASE_SPOT_TVK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "CHR": {
+        "symbols": [
+            "KRAKEN_SPOT_CHR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TLM": {
+        "symbols": [
+            "KRAKEN_SPOT_TLM_USD",
+            "BINANCEUS_SPOT_TLM_USD",
+            "BINANCEUS_SPOT_TLM_USD_685771"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ADX": {
+        "symbols": [
+            "KRAKEN_SPOT_ADX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MV": {
+        "symbols": [
+            "KRAKEN_SPOT_MV_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BIT": {
+        "symbols": [
+            "KRAKEN_SPOT_BIT_USD",
+            "COINBASE_SPOT_BIT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "EURT": {
+        "symbols": [
+            "BITSTAMP_SPOT_EURT_USD",
+            "KRAKEN_SPOT_EURT_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "FORT": {
+        "symbols": [
+            "COINBASE_SPOT_FORT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "FIS": {
+        "symbols": [
+            "COINBASE_SPOT_FIS_USD",
+            "KRAKEN_SPOT_FIS_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "POND": {
+        "symbols": [
+            "COINBASE_SPOT_POND_USD",
+            "KRAKEN_SPOT_POND_USD",
+            "BINANCEUS_SPOT_POND_USD",
+            "BINANCEUS_SPOT_POND_USD_6857B8"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "EGLD": {
+        "symbols": [
+            "KRAKEN_SPOT_EGLD_USD",
+            "BINANCEUS_SPOT_EGLD_USD",
+            "COINBASE_SPOT_EGLD_USD",
+            "BITSTAMP_SPOT_EGLD_USD",
+            "BINANCEUS_SPOT_EGLD_USD_685755"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "COINBASE",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "DAR": {
+        "symbols": [
+            "COINBASE_SPOT_DAR_USD",
+            "BINANCEUS_SPOT_DAR_USD",
+            "BINANCEUS_SPOT_DAR_USD_68579C",
+            "KRAKEN_SPOT_DAR_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "MXC": {
+        "symbols": [
+            "KRAKEN_SPOT_MXC_USD",
+            "COINBASE_SPOT_MXC_USD",
+            "BINANCEUS_SPOT_MXC_USD",
+            "BINANCEUS_SPOT_MXC_USD_6857B9"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TEER": {
+        "symbols": [
+            "KRAKEN_SPOT_TEER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MATH": {
+        "symbols": [
+            "COINBASE_SPOT_MATH_USD",
+            "KRAKEN_SPOT_MATH_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "PRQ": {
+        "symbols": [
+            "COINBASE_SPOT_PRQ_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ALEPH": {
+        "symbols": [
+            "COINBASE_SPOT_ALEPH_USD",
+            "KRAKEN_SPOT_ALEPH_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "HOPR": {
+        "symbols": [
+            "COINBASE_SPOT_HOPR_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ELA": {
+        "symbols": [
+            "COINBASE_SPOT_ELA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "MUSE": {
+        "symbols": [
+            "COINBASE_SPOT_MUSE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "TIME": {
+        "symbols": [
+            "COINBASE_SPOT_TIME_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DEXT": {
+        "symbols": [
+            "COINBASE_SPOT_DEXT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "XCN": {
+        "symbols": [
+            "COINBASE_SPOT_XCN_USD",
+            "KRAKEN_SPOT_XCN_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "AST": {
+        "symbols": [
+            "COINBASE_SPOT_AST_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "METIS": {
+        "symbols": [
+            "COINBASE_SPOT_METIS_USD",
+            "KRAKEN_SPOT_METIS_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "BOBA": {
+        "symbols": [
+            "COINBASE_SPOT_BOBA_USD",
+            "KRAKEN_SPOT_BOBA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "INTR": {
+        "symbols": [
+            "KRAKEN_SPOT_INTR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "KEY": {
+        "symbols": [
+            "KRAKEN_SPOT_KEY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BTT": {
+        "symbols": [
+            "KRAKEN_SPOT_BTT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DENT": {
+        "symbols": [
+            "KRAKEN_SPOT_DENT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "UNFI": {
+        "symbols": [
+            "KRAKEN_SPOT_UNFI_USD",
+            "COINBASE_SPOT_UNFI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "MEDIA": {
+        "symbols": [
+            "COINBASE_SPOT_MEDIA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "KDA": {
+        "symbols": [
+            "BINANCEUS_SPOT_KDA_USD",
+            "BINANCEUS_SPOT_KDA_USD_685799"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "SWFTC": {
+        "symbols": [
+            "COINBASE_SPOT_SWFTC_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ABT": {
+        "symbols": [
+            "COINBASE_SPOT_ABT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CSM": {
+        "symbols": [
+            "KRAKEN_SPOT_CSM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LOKA": {
+        "symbols": [
+            "COINBASE_SPOT_LOKA_USD",
+            "BINANCEUS_SPOT_LOKA_USD",
+            "BINANCEUS_SPOT_LOKA_USD_685793",
+            "KRAKEN_SPOT_LOKA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS",
+            "KRAKEN"
+        ]
+    },
+    "STG": {
+        "symbols": [
+            "COINBASE_SPOT_STG_USD",
+            "KRAKEN_SPOT_STG_USD",
+            "BINANCEUS_SPOT_STG_USD",
+            "BINANCEUS_SPOT_STG_USD_6857B2"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "JUNO": {
+        "symbols": [
+            "KRAKEN_SPOT_JUNO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BSX": {
+        "symbols": [
+            "KRAKEN_SPOT_BSX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "CELR": {
+        "symbols": [
+            "COINBASE_SPOT_CELR_USD",
+            "KRAKEN_SPOT_CELR_USD",
+            "BINANCEUS_SPOT_CELR_USD",
+            "BINANCEUS_SPOT_CELR_USD_68578C"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CBETH": {
+        "symbols": [
+            "COINBASE_SPOT_CBETH_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "NODL": {
+        "symbols": [
+            "KRAKEN_SPOT_NODL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DGB": {
+        "symbols": [
+            "BINANCEUS_SPOT_DGB_USD",
+            "BINANCEUS_SPOT_DGB_USD_6857A4"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PLA": {
+        "symbols": [
+            "COINBASE_SPOT_PLA_USD",
+            "KRAKEN_SPOT_PLA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "AURORA": {
+        "symbols": [
+            "COINBASE_SPOT_AURORA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "COVAL": {
+        "symbols": [
+            "COINBASE_SPOT_COVAL_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ETHW": {
+        "symbols": [
+            "KRAKEN_SPOT_ETHW_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "HNT": {
+        "symbols": [
+            "BINANCEUS_SPOT_HNT_USD",
+            "COINBASE_SPOT_HNT_USD",
+            "KRAKEN_SPOT_HNT_USD",
+            "BINANCEUS_SPOT_HNT_USD_68574D"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "PUNDIX": {
+        "symbols": [
+            "COINBASE_SPOT_PUNDIX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DYP": {
+        "symbols": [
+            "COINBASE_SPOT_DYP_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "RPL": {
+        "symbols": [
+            "KRAKEN_SPOT_RPL_USD",
+            "COINBASE_SPOT_RPL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "PNG": {
+        "symbols": [
+            "COINBASE_SPOT_PNG_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "00": {
+        "symbols": [
+            "COINBASE_SPOT_00_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ILV": {
+        "symbols": [
+            "COINBASE_SPOT_ILV_USD",
+            "BINANCEUS_SPOT_ILV_USD",
+            "BINANCEUS_SPOT_ILV_USD_6857A0"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "APT": {
+        "symbols": [
+            "COINBASE_SPOT_APT_USD",
+            "KRAKEN_SPOT_APT_USD",
+            "BINANCEUS_SPOT_APT_USD",
+            "BINANCEUS_SPOT_APT_USD_6857B5"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "WAXL": {
+        "symbols": [
+            "COINBASE_SPOT_WAXL_USD",
+            "KRAKEN_SPOT_WAXL_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MNDE": {
+        "symbols": [
+            "COINBASE_SPOT_MNDE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "HFT": {
+        "symbols": [
+            "COINBASE_SPOT_HFT_USD",
+            "KRAKEN_SPOT_HFT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "VEGA": {
+        "symbols": [
+            "BITSTAMP_SPOT_VEGA_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "QI": {
+        "symbols": [
+            "COINBASE_SPOT_QI_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PYR": {
+        "symbols": [
+            "COINBASE_SPOT_PYR_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "LIT": {
+        "symbols": [
+            "COINBASE_SPOT_LIT_USD",
+            "KRAKEN_SPOT_LIT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MAGIC": {
+        "symbols": [
+            "COINBASE_SPOT_MAGIC_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "POLY": {
+        "symbols": [
+            "COINBASE_SPOT_POLY_USD",
+            "BINANCEUS_SPOT_POLY_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "EUL": {
+        "symbols": [
+            "KRAKEN_SPOT_EUL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "QUICK": {
+        "symbols": [
+            "COINBASE_SPOT_QUICK_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "FLR": {
+        "symbols": [
+            "BITSTAMP_SPOT_FLR_USD",
+            "KRAKEN_SPOT_FLR_USD",
+            "COINBASE_SPOT_FLR_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "SXP": {
+        "symbols": [
+            "BITSTAMP_SPOT_SXP_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "HDX": {
+        "symbols": [
+            "KRAKEN_SPOT_HDX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AXL": {
+        "symbols": [
+            "COINBASE_SPOT_AXL_USD",
+            "BINANCEUS_SPOT_AXL_USD",
+            "BINANCEUS_SPOT_AXL_USD_6857B3"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "VOXEL": {
+        "symbols": [
+            "COINBASE_SPOT_VOXEL_USD",
+            "BINANCEUS_SPOT_VOXEL_USD",
+            "BINANCEUS_SPOT_VOXEL_USD_685779"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "BLUR": {
+        "symbols": [
+            "COINBASE_SPOT_BLUR_USD",
+            "KRAKEN_SPOT_BLUR_USD",
+            "BITSTAMP_SPOT_BLUR_USD",
+            "BINANCEUS_SPOT_BLUR_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "ACS": {
+        "symbols": [
+            "COINBASE_SPOT_ACS_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "NU": {
+        "symbols": [
+            "COINBASE_SPOT_NU_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PRIME": {
+        "symbols": [
+            "COINBASE_SPOT_PRIME_USD",
+            "KRAKEN_SPOT_PRIME_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "LSETH": {
+        "symbols": [
+            "COINBASE_SPOT_LSETH_USD",
+            "KRAKEN_SPOT_LSETH_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "WAMPL": {
+        "symbols": [
+            "COINBASE_SPOT_WAMPL_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GMX": {
+        "symbols": [
+            "KRAKEN_SPOT_GMX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ARB": {
+        "symbols": [
+            "COINBASE_SPOT_ARB_USD",
+            "KRAKEN_SPOT_ARB_USD",
+            "BITSTAMP_SPOT_ARB_USD",
+            "BINANCEUS_SPOT_ARB_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "DDX": {
+        "symbols": [
+            "COINBASE_SPOT_DDX_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DIMO": {
+        "symbols": [
+            "COINBASE_SPOT_DIMO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "FLOKI": {
+        "symbols": [
+            "BINANCEUS_SPOT_FLOKI_USD",
+            "KRAKEN_SPOT_FLOKI_USD",
+            "BITSTAMP_SPOT_FLOKI_USD",
+            "COINBASE_SPOT_FLOKI_USD"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "SUI": {
+        "symbols": [
+            "KRAKEN_SPOT_SUI_USD",
+            "BITSTAMP_SPOT_SUI_USD",
+            "COINBASE_SPOT_SUI_USD",
+            "BINANCEUS_SPOT_SUI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "SPA": {
+        "symbols": [
+            "COINBASE_SPOT_SPA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SNT": {
+        "symbols": [
+            "COINBASE_SPOT_SNT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "MCO2": {
+        "symbols": [
+            "COINBASE_SPOT_MCO2_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PEPE": {
+        "symbols": [
+            "KRAKEN_SPOT_PEPE_USD",
+            "BITSTAMP_SPOT_PEPE_USD",
+            "COINBASE_SPOT_PEPE_USD",
+            "BINANCEUS_SPOT_PEPE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "LMWR": {
+        "symbols": [
+            "KRAKEN_SPOT_LMWR_USD",
+            "BITSTAMP_SPOT_LMWR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "OSMO": {
+        "symbols": [
+            "COINBASE_SPOT_OSMO_USD",
+            "KRAKEN_SPOT_OSMO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MTL": {
+        "symbols": [
+            "COINBASE_SPOT_MTL_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DGLD": {
+        "symbols": [
+            "BITSTAMP_SPOT_DGLD_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "TUSD": {
+        "symbols": [
+            "KRAKEN_SPOT_TUSD_USD",
+            "BINANCEUS_SPOT_TUSD_USD",
+            "BINANCEUS_SPOT_TUSD_USD_6857B0"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "VGX": {
+        "symbols": [
+            "COINBASE_SPOT_VGX_USD",
+            "KRAKEN_SPOT_VGX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "QSP": {
+        "symbols": [
+            "COINBASE_SPOT_QSP_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "MOON": {
+        "symbols": [
+            "KRAKEN_SPOT_MOON_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BRICK": {
+        "symbols": [
+            "KRAKEN_SPOT_BRICK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SEI": {
+        "symbols": [
+            "COINBASE_SPOT_SEI_USD",
+            "KRAKEN_SPOT_SEI_USD",
+            "BITSTAMP_SPOT_SEI_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "PYUSD": {
+        "symbols": [
+            "KRAKEN_SPOT_PYUSD_USD",
+            "COINBASE_SPOT_PYUSD_USD",
+            "BITSTAMP_SPOT_PYUSD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "CRPT": {
+        "symbols": [
+            "COINBASE_SPOT_CRPT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "VARA": {
+        "symbols": [
+            "COINBASE_SPOT_VARA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "YFII": {
+        "symbols": [
+            "COINBASE_SPOT_YFII_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ATA": {
+        "symbols": [
+            "COINBASE_SPOT_ATA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DREP": {
+        "symbols": [
+            "COINBASE_SPOT_DREP_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "BIGTIME": {
+        "symbols": [
+            "COINBASE_SPOT_BIGTIME_USD",
+            "KRAKEN_SPOT_BIGTIME_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MONA": {
+        "symbols": [
+            "COINBASE_SPOT_MONA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "TIA": {
+        "symbols": [
+            "KRAKEN_SPOT_TIA_USD",
+            "COINBASE_SPOT_TIA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "SYLO": {
+        "symbols": [
+            "COINBASE_SPOT_SYLO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PARA": {
+        "symbols": [
+            "KRAKEN_SPOT_PARA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LOOM": {
+        "symbols": [
+            "COINBASE_SPOT_LOOM_USD",
+            "BINANCEUS_SPOT_LOOM_USD",
+            "BINANCEUS_SPOT_LOOM_USD_6857BD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PYTH": {
+        "symbols": [
+            "KRAKEN_SPOT_PYTH_USD",
+            "BITSTAMP_SPOT_PYTH_USD",
+            "COINBASE_SPOT_PYTH_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "JTO": {
+        "symbols": [
+            "COINBASE_SPOT_JTO_USD",
+            "KRAKEN_SPOT_JTO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SEAM": {
+        "symbols": [
+            "COINBASE_SPOT_SEAM_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "BONK": {
+        "symbols": [
+            "COINBASE_SPOT_BONK_USD",
+            "KRAKEN_SPOT_BONK_USD",
+            "BITSTAMP_SPOT_BONK_USD",
+            "BINANCEUS_SPOT_BONK_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP",
+            "BINANCEUS"
+        ]
+    },
+    "XNO": {
+        "symbols": [
+            "BINANCEUS_SPOT_XNO_USD",
+            "BINANCEUS_SPOT_XNO_USD_68576D"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "WECAN": {
+        "symbols": [
+            "BITSTAMP_SPOT_WECAN_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "POL": {
+        "symbols": [
+            "KRAKEN_SPOT_POL_USD",
+            "COINBASE_SPOT_POL_USD",
+            "BINANCEUS_SPOT_POL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "EUROC": {
+        "symbols": [
+            "COINBASE_SPOT_EUROC_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "HONEY": {
+        "symbols": [
+            "COINBASE_SPOT_HONEY_USD",
+            "KRAKEN_SPOT_HONEY_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "TONE": {
+        "symbols": [
+            "COINBASE_SPOT_TONE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ONDO": {
+        "symbols": [
+            "COINBASE_SPOT_ONDO_USD",
+            "KRAKEN_SPOT_ONDO_USD",
+            "BITSTAMP_SPOT_ONDO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "FLUX": {
+        "symbols": [
+            "BINANCEUS_SPOT_FLUX_USD",
+            "KRAKEN_SPOT_FLUX_USD",
+            "BINANCEUS_SPOT_FLUX_USD_685776"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "TRIBE": {
+        "symbols": [
+            "COINBASE_SPOT_TRIBE_USD",
+            "KRAKEN_SPOT_TRIBE_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "JUP": {
+        "symbols": [
+            "KRAKEN_SPOT_JUP_USD",
+            "COINBASE_SPOT_JUP_USD",
+            "BITSTAMP_SPOT_JUP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "WIF": {
+        "symbols": [
+            "KRAKEN_SPOT_WIF_USD",
+            "BITSTAMP_SPOT_WIF_USD",
+            "COINBASE_SPOT_WIF_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "ZETA": {
+        "symbols": [
+            "COINBASE_SPOT_ZETA_USD",
+            "KRAKEN_SPOT_ZETA_USD",
+            "BITSTAMP_SPOT_ZETA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "AERO": {
+        "symbols": [
+            "COINBASE_SPOT_AERO_USD",
+            "KRAKEN_SPOT_AERO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "VELO": {
+        "symbols": [
+            "COINBASE_SPOT_VELO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DYM": {
+        "symbols": [
+            "KRAKEN_SPOT_DYM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FTT": {
+        "symbols": [
+            "BITSTAMP_SPOT_FTT_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "VEXT": {
+        "symbols": [
+            "BITSTAMP_SPOT_VEXT_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "RENDER": {
+        "symbols": [
+            "COINBASE_SPOT_RENDER_USD",
+            "KRAKEN_SPOT_RENDER_USD",
+            "BINANCEUS_SPOT_RENDER_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "STRK": {
+        "symbols": [
+            "KRAKEN_SPOT_STRK_USD",
+            "COINBASE_SPOT_STRK_USD",
+            "BITSTAMP_SPOT_STRK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "MOBILE": {
+        "symbols": [
+            "COINBASE_SPOT_MOBILE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "RGT": {
+        "symbols": [
+            "COINBASE_SPOT_RGT_USD",
+            "BITSTAMP_SPOT_RGT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "BITSTAMP"
+        ]
+    },
+    "TFUEL": {
+        "symbols": [
+            "BINANCEUS_SPOT_TFUEL_USD",
+            "BINANCEUS_SPOT_TFUEL_USD_685785"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "CSPR": {
+        "symbols": [
+            "BITSTAMP_SPOT_CSPR_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "LAZIO": {
+        "symbols": [
+            "BINANCEUS_SPOT_LAZIO_USD",
+            "BINANCEUS_SPOT_LAZIO_USD_685787"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "NEST": {
+        "symbols": [
+            "COINBASE_SPOT_NEST_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SANTOS": {
+        "symbols": [
+            "BINANCEUS_SPOT_SANTOS_USD",
+            "BINANCEUS_SPOT_SANTOS_USD_685788"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ALPINE": {
+        "symbols": [
+            "BINANCEUS_SPOT_ALPINE_USD",
+            "BINANCEUS_SPOT_ALPINE_USD_685789"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "PORTO": {
+        "symbols": [
+            "BINANCEUS_SPOT_PORTO_USD",
+            "BINANCEUS_SPOT_PORTO_USD_68578A"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "RONIN": {
+        "symbols": [
+            "COINBASE_SPOT_RONIN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "KSHIB": {
+        "symbols": [
+            "BINANCEUS_SPOT_KSHIB_USD",
+            "BINANCEUS_SPOT_KSHIB_USD_685768"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "VITE": {
+        "symbols": [
+            "BINANCEUS_SPOT_VITE_USD",
+            "BINANCEUS_SPOT_VITE_USD_68578E"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "VCHF": {
+        "symbols": [
+            "BITSTAMP_SPOT_VCHF_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "VEUR": {
+        "symbols": [
+            "BITSTAMP_SPOT_VEUR_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "ARKM": {
+        "symbols": [
+            "COINBASE_SPOT_ARKM_USD",
+            "KRAKEN_SPOT_ARKM_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "WAXP": {
+        "symbols": [
+            "BINANCEUS_SPOT_WAXP_USD",
+            "BINANCEUS_SPOT_WAXP_USD_68578F"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "W": {
+        "symbols": [
+            "KRAKEN_SPOT_W_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LTO": {
+        "symbols": [
+            "BINANCEUS_SPOT_LTO_USD",
+            "BINANCEUS_SPOT_LTO_USD_685790"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TNSR": {
+        "symbols": [
+            "COINBASE_SPOT_TNSR_USD",
+            "KRAKEN_SPOT_TNSR_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "CEL": {
+        "symbols": [
+            "BITSTAMP_SPOT_CEL_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "SHDW": {
+        "symbols": [
+            "COINBASE_SPOT_SHDW_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "BEAM": {
+        "symbols": [
+            "KRAKEN_SPOT_BEAM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "OOKI": {
+        "symbols": [
+            "COINBASE_SPOT_OOKI_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "OMNI": {
+        "symbols": [
+            "COINBASE_SPOT_OMNI_USD",
+            "KRAKEN_SPOT_OMNI_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "KARRAT": {
+        "symbols": [
+            "COINBASE_SPOT_KARRAT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SAFE": {
+        "symbols": [
+            "COINBASE_SPOT_SAFE_USD",
+            "KRAKEN_SPOT_SAFE_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "CELO": {
+        "symbols": [
+            "BINANCEUS_SPOT_CELO_USD",
+            "KRAKEN_SPOT_CELO_USD",
+            "BINANCEUS_SPOT_CELO_USD_685798"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "NEON": {
+        "symbols": [
+            "COINBASE_SPOT_NEON_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "MUSD": {
+        "symbols": [
+            "COINBASE_SPOT_MUSD_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DRIFT": {
+        "symbols": [
+            "COINBASE_SPOT_DRIFT_USD",
+            "KRAKEN_SPOT_DRIFT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SYS": {
+        "symbols": [
+            "BINANCEUS_SPOT_SYS_USD",
+            "BINANCEUS_SPOT_SYS_USD_68579E"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "ENA": {
+        "symbols": [
+            "KRAKEN_SPOT_ENA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ETHFI": {
+        "symbols": [
+            "KRAKEN_SPOT_ETHFI_USD",
+            "COINBASE_SPOT_ETHFI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "AEVO": {
+        "symbols": [
+            "KRAKEN_SPOT_AEVO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ALT": {
+        "symbols": [
+            "KRAKEN_SPOT_ALT_USD",
+            "COINBASE_SPOT_ALT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "TRUF": {
+        "symbols": [
+            "BITSTAMP_SPOT_TRUF_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "SMT": {
+        "symbols": [
+            "BITSTAMP_SPOT_SMT_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "ZEUS": {
+        "symbols": [
+            "KRAKEN_SPOT_ZEUS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NOS": {
+        "symbols": [
+            "KRAKEN_SPOT_NOS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WEN": {
+        "symbols": [
+            "KRAKEN_SPOT_WEN_USD",
+            "BITSTAMP_SPOT_WEN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "BODEN": {
+        "symbols": [
+            "KRAKEN_SPOT_BODEN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TREMP": {
+        "symbols": [
+            "KRAKEN_SPOT_TREMP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PENDLE": {
+        "symbols": [
+            "KRAKEN_SPOT_PENDLE_USD",
+            "COINBASE_SPOT_PENDLE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "PDA": {
+        "symbols": [
+            "KRAKEN_SPOT_PDA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ZUSD": {
+        "symbols": [
+            "BITSTAMP_SPOT_ZUSD_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "PIRATE": {
+        "symbols": [
+            "COINBASE_SPOT_PIRATE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "ZRO": {
+        "symbols": [
+            "COINBASE_SPOT_ZRO_USD",
+            "KRAKEN_SPOT_ZRO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "PORTAL": {
+        "symbols": [
+            "KRAKEN_SPOT_PORTAL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "CORECHAIN": {
+        "symbols": [
+            "COINBASE_SPOT_CORECHAIN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "REEF": {
+        "symbols": [
+            "BINANCEUS_SPOT_REEF_USD",
+            "BINANCEUS_SPOT_REEF_USD_6857A5"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TAO": {
+        "symbols": [
+            "KRAKEN_SPOT_TAO_USD",
+            "COINBASE_SPOT_TAO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "BLAST": {
+        "symbols": [
+            "COINBASE_SPOT_BLAST_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "KUJI": {
+        "symbols": [
+            "KRAKEN_SPOT_KUJI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MNT": {
+        "symbols": [
+            "KRAKEN_SPOT_MNT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WLUNA": {
+        "symbols": [
+            "COINBASE_SPOT_WLUNA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SAGA": {
+        "symbols": [
+            "KRAKEN_SPOT_SAGA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NTRN": {
+        "symbols": [
+            "KRAKEN_SPOT_NTRN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "REZ": {
+        "symbols": [
+            "KRAKEN_SPOT_REZ_USD",
+            "COINBASE_SPOT_REZ_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "STRD": {
+        "symbols": [
+            "KRAKEN_SPOT_STRD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "A8": {
+        "symbols": [
+            "COINBASE_SPOT_A8_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CLOUD": {
+        "symbols": [
+            "KRAKEN_SPOT_CLOUD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "XCHNG": {
+        "symbols": [
+            "BITSTAMP_SPOT_XCHNG_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "LRDS": {
+        "symbols": [
+            "COINBASE_SPOT_LRDS_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "UPI": {
+        "symbols": [
+            "COINBASE_SPOT_UPI_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "SD": {
+        "symbols": [
+            "COINBASE_SPOT_SD_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "L3": {
+        "symbols": [
+            "KRAKEN_SPOT_L3_USD",
+            "COINBASE_SPOT_L3_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "XDC": {
+        "symbols": [
+            "BITSTAMP_SPOT_XDC_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "CXT": {
+        "symbols": [
+            "KRAKEN_SPOT_CXT_USD",
+            "BITSTAMP_SPOT_CXT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "POLYX": {
+        "symbols": [
+            "BINANCEUS_SPOT_POLYX_USD",
+            "BINANCEUS_SPOT_POLYX_USD_6857AD"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "TURBO": {
+        "symbols": [
+            "KRAKEN_SPOT_TURBO_USD",
+            "COINBASE_SPOT_TURBO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "CPOOL": {
+        "symbols": [
+            "KRAKEN_SPOT_CPOOL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ZK": {
+        "symbols": [
+            "KRAKEN_SPOT_ZK_USD",
+            "COINBASE_SPOT_ZK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "G": {
+        "symbols": [
+            "COINBASE_SPOT_G_USD",
+            "KRAKEN_SPOT_G_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "PRCL": {
+        "symbols": [
+            "KRAKEN_SPOT_PRCL_USD",
+            "COINBASE_SPOT_PRCL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "KMNO": {
+        "symbols": [
+            "KRAKEN_SPOT_KMNO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ZEX": {
+        "symbols": [
+            "KRAKEN_SPOT_ZEX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ACX": {
+        "symbols": [
+            "COINBASE_SPOT_ACX_USD",
+            "KRAKEN_SPOT_ACX_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "MOG": {
+        "symbols": [
+            "BITSTAMP_SPOT_MOG_USD",
+            "KRAKEN_SPOT_MOG_USD",
+            "COINBASE_SPOT_MOG_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "MEME": {
+        "symbols": [
+            "KRAKEN_SPOT_MEME_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ALEO": {
+        "symbols": [
+            "COINBASE_SPOT_ALEO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "POPCAT": {
+        "symbols": [
+            "KRAKEN_SPOT_POPCAT_USD",
+            "BITSTAMP_SPOT_POPCAT_USD",
+            "COINBASE_SPOT_POPCAT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "ZETACHAIN": {
+        "symbols": [
+            "COINBASE_SPOT_ZETACHAIN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "COW": {
+        "symbols": [
+            "COINBASE_SPOT_COW_USD",
+            "KRAKEN_SPOT_COW_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "BOSON": {
+        "symbols": [
+            "BINANCEUS_SPOT_BOSON_USD",
+            "BINANCEUS_SPOT_BOSON_USD_6857B7"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "WELL": {
+        "symbols": [
+            "COINBASE_SPOT_WELL_USD",
+            "KRAKEN_SPOT_WELL_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "XSGD": {
+        "symbols": [
+            "BITSTAMP_SPOT_XSGD_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "TON": {
+        "symbols": [
+            "KRAKEN_SPOT_TON_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "EIGEN": {
+        "symbols": [
+            "COINBASE_SPOT_EIGEN_USD",
+            "KRAKEN_SPOT_EIGEN_USD",
+            "BINANCEUS_SPOT_EIGEN_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN",
+            "BINANCEUS"
+        ]
+    },
+    "SKY": {
+        "symbols": [
+            "KRAKEN_SPOT_SKY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "USDS": {
+        "symbols": [
+            "KRAKEN_SPOT_USDS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MEW": {
+        "symbols": [
+            "KRAKEN_SPOT_MEW_USD",
+            "BITSTAMP_SPOT_MEW_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP"
+        ]
+    },
+    "JAM": {
+        "symbols": [
+            "BINANCEUS_SPOT_JAM_USD",
+            "BINANCEUS_SPOT_JAM_USD_6857BA"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "IO": {
+        "symbols": [
+            "COINBASE_SPOT_IO_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DAO": {
+        "symbols": [
+            "KRAKEN_SPOT_DAO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PUFFER": {
+        "symbols": [
+            "KRAKEN_SPOT_PUFFER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DEGEN": {
+        "symbols": [
+            "COINBASE_SPOT_DEGEN_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "PONKE": {
+        "symbols": [
+            "KRAKEN_SPOT_PONKE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DBR": {
+        "symbols": [
+            "KRAKEN_SPOT_DBR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "GIGA": {
+        "symbols": [
+            "KRAKEN_SPOT_GIGA_USD",
+            "COINBASE_SPOT_GIGA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "PROM": {
+        "symbols": [
+            "BINANCEUS_SPOT_PROM_USD",
+            "BINANCEUS_SPOT_PROM_USD_6857BB"
+        ],
+        "exchanges": [
+            "BINANCEUS",
+            "BINANCEUS"
+        ]
+    },
+    "USDG": {
+        "symbols": [
+            "KRAKEN_SPOT_USDG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SWELL": {
+        "symbols": [
+            "COINBASE_SPOT_SWELL_USD",
+            "KRAKEN_SPOT_SWELL_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "COREUM": {
+        "symbols": [
+            "BITSTAMP_SPOT_COREUM_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "APU": {
+        "symbols": [
+            "KRAKEN_SPOT_APU_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ATH": {
+        "symbols": [
+            "KRAKEN_SPOT_ATH_USD",
+            "COINBASE_SPOT_ATH_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "BCHSV": {
+        "symbols": [
+            "KRAKEN_SPOT_BCHSV_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SYRUP": {
+        "symbols": [
+            "KRAKEN_SPOT_SYRUP_USD",
+            "BITSTAMP_SPOT_SYRUP_USD",
+            "COINBASE_SPOT_SYRUP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE"
+        ]
+    },
+    "KAS": {
+        "symbols": [
+            "KRAKEN_SPOT_KAS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MORPHO": {
+        "symbols": [
+            "KRAKEN_SPOT_MORPHO_USD",
+            "COINBASE_SPOT_MORPHO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "USDQ": {
+        "symbols": [
+            "KRAKEN_SPOT_USDQ_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "EURQ": {
+        "symbols": [
+            "KRAKEN_SPOT_EURQ_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "RSR": {
+        "symbols": [
+            "KRAKEN_SPOT_RSR_USD",
+            "COINBASE_SPOT_RSR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "VANRY": {
+        "symbols": [
+            "KRAKEN_SPOT_VANRY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "OP": {
+        "symbols": [
+            "BITSTAMP_SPOT_OP_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "MOODENG": {
+        "symbols": [
+            "COINBASE_SPOT_MOODENG_USD",
+            "KRAKEN_SPOT_MOODENG_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "NEIRO": {
+        "symbols": [
+            "KRAKEN_SPOT_NEIRO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "STMX": {
+        "symbols": [
+            "BINANCEUS_SPOT_STMX_USD"
+        ],
+        "exchanges": [
+            "BINANCEUS"
+        ]
+    },
+    "MOVE": {
+        "symbols": [
+            "COINBASE_SPOT_MOVE_USD",
+            "KRAKEN_SPOT_MOVE_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SPX": {
+        "symbols": [
+            "KRAKEN_SPOT_SPX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FWOG": {
+        "symbols": [
+            "KRAKEN_SPOT_FWOG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "GOAT": {
+        "symbols": [
+            "KRAKEN_SPOT_GOAT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ME": {
+        "symbols": [
+            "COINBASE_SPOT_ME_USD",
+            "KRAKEN_SPOT_ME_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "PNUT": {
+        "symbols": [
+            "KRAKEN_SPOT_PNUT_USD",
+            "COINBASE_SPOT_PNUT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "NMC": {
+        "symbols": [
+            "KRAKEN_SPOT_NMC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "RLUSD": {
+        "symbols": [
+            "BITSTAMP_SPOT_RLUSD_USD",
+            "KRAKEN_SPOT_RLUSD_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "BOME": {
+        "symbols": [
+            "BITSTAMP_SPOT_BOME_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP"
+        ]
+    },
+    "DRV": {
+        "symbols": [
+            "KRAKEN_SPOT_DRV_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TOKEN": {
+        "symbols": [
+            "KRAKEN_SPOT_TOKEN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TRUMP": {
+        "symbols": [
+            "KRAKEN_SPOT_TRUMP_USD",
+            "BITSTAMP_SPOT_TRUMP_USD",
+            "COINBASE_SPOT_TRUMP_USD",
+            "BINANCEUS_SPOT_TRUMP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "BITSTAMP",
+            "COINBASE",
+            "BINANCEUS"
+        ]
+    },
+    "MELANIA": {
+        "symbols": [
+            "BITSTAMP_SPOT_MELANIA_USD",
+            "KRAKEN_SPOT_MELANIA_USD"
+        ],
+        "exchanges": [
+            "BITSTAMP",
+            "KRAKEN"
+        ]
+    },
+    "LOCKIN": {
+        "symbols": [
+            "KRAKEN_SPOT_LOCKIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MICHI": {
+        "symbols": [
+            "KRAKEN_SPOT_MICHI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FARTCOIN": {
+        "symbols": [
+            "KRAKEN_SPOT_FARTCOIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AI16Z": {
+        "symbols": [
+            "KRAKEN_SPOT_AI16Z_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "GRIFFAIN": {
+        "symbols": [
+            "KRAKEN_SPOT_GRIFFAIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TOSHI": {
+        "symbols": [
+            "COINBASE_SPOT_TOSHI_USD",
+            "KRAKEN_SPOT_TOSHI_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ZEREBRO": {
+        "symbols": [
+            "KRAKEN_SPOT_ZEREBRO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ACT": {
+        "symbols": [
+            "KRAKEN_SPOT_ACT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "GRASS": {
+        "symbols": [
+            "KRAKEN_SPOT_GRASS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PENGU": {
+        "symbols": [
+            "KRAKEN_SPOT_PENGU_USD",
+            "COINBASE_SPOT_PENGU_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "VVV": {
+        "symbols": [
+            "COINBASE_SPOT_VVV_USD",
+            "KRAKEN_SPOT_VVV_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "SIGMA": {
+        "symbols": [
+            "KRAKEN_SPOT_SIGMA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "HPOS10I": {
+        "symbols": [
+            "KRAKEN_SPOT_HPOS10I_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "USUAL": {
+        "symbols": [
+            "KRAKEN_SPOT_USUAL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "EURR": {
+        "symbols": [
+            "KRAKEN_SPOT_EURR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "USDR": {
+        "symbols": [
+            "KRAKEN_SPOT_USDR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "VINE": {
+        "symbols": [
+            "KRAKEN_SPOT_VINE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BIO": {
+        "symbols": [
+            "KRAKEN_SPOT_BIO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SONIC": {
+        "symbols": [
+            "KRAKEN_SPOT_SONIC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SWARMS": {
+        "symbols": [
+            "KRAKEN_SPOT_SWARMS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BERA": {
+        "symbols": [
+            "COINBASE_SPOT_BERA_USD",
+            "KRAKEN_SPOT_BERA_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "JAILSTOOL": {
+        "symbols": [
+            "KRAKEN_SPOT_JAILSTOOL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "B3": {
+        "symbols": [
+            "COINBASE_SPOT_B3_USD",
+            "KRAKEN_SPOT_B3_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "VIRTUAL": {
+        "symbols": [
+            "KRAKEN_SPOT_VIRTUAL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "IOST": {
+        "symbols": [
+            "BINANCEUS_SPOT_IOST_USD"
+        ],
+        "exchanges": [
+            "BINANCEUS"
+        ]
+    },
+    "EURC": {
+        "symbols": [
+            "COINBASE_SPOT_EURC_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "NOT": {
+        "symbols": [
+            "KRAKEN_SPOT_NOT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DOGS": {
+        "symbols": [
+            "KRAKEN_SPOT_DOGS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "IP": {
+        "symbols": [
+            "COINBASE_SPOT_IP_USD",
+            "KRAKEN_SPOT_IP_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "ANLOG": {
+        "symbols": [
+            "KRAKEN_SPOT_ANLOG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "VELODROME": {
+        "symbols": [
+            "KRAKEN_SPOT_VELODROME_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "CYBER": {
+        "symbols": [
+            "KRAKEN_SPOT_CYBER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "OM": {
+        "symbols": [
+            "KRAKEN_SPOT_OM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "KAITO": {
+        "symbols": [
+            "COINBASE_SPOT_KAITO_USD",
+            "KRAKEN_SPOT_KAITO_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "AIXBT": {
+        "symbols": [
+            "KRAKEN_SPOT_AIXBT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ODOS": {
+        "symbols": [
+            "KRAKEN_SPOT_ODOS_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SUNDOG": {
+        "symbols": [
+            "KRAKEN_SPOT_SUNDOG_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WLD": {
+        "symbols": [
+            "KRAKEN_SPOT_WLD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "LAYER": {
+        "symbols": [
+            "KRAKEN_SPOT_LAYER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "UFD": {
+        "symbols": [
+            "KRAKEN_SPOT_UFD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AVAAI": {
+        "symbols": [
+            "KRAKEN_SPOT_AVAAI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ANON": {
+        "symbols": [
+            "KRAKEN_SPOT_ANON_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "XEC": {
+        "symbols": [
+            "BINANCEUS_SPOT_XEC_USD"
+        ],
+        "exchanges": [
+            "BINANCEUS"
+        ]
+    },
+    "RED": {
+        "symbols": [
+            "KRAKEN_SPOT_RED_USD",
+            "COINBASE_SPOT_RED_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "ELX": {
+        "symbols": [
+            "KRAKEN_SPOT_ELX_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BMT": {
+        "symbols": [
+            "KRAKEN_SPOT_BMT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "EUROP": {
+        "symbols": [
+            "KRAKEN_SPOT_EUROP_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "COOKIE": {
+        "symbols": [
+            "COINBASE_SPOT_COOKIE_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "DUCK": {
+        "symbols": [
+            "KRAKEN_SPOT_DUCK_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "APENFT": {
+        "symbols": [
+            "KRAKEN_SPOT_APENFT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SPICE": {
+        "symbols": [
+            "KRAKEN_SPOT_SPICE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "NIL": {
+        "symbols": [
+            "KRAKEN_SPOT_NIL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WAL": {
+        "symbols": [
+            "KRAKEN_SPOT_WAL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "CORN": {
+        "symbols": [
+            "KRAKEN_SPOT_CORN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "TERM": {
+        "symbols": [
+            "KRAKEN_SPOT_TERM_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "FAI": {
+        "symbols": [
+            "COINBASE_SPOT_FAI_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GHIBLI": {
+        "symbols": [
+            "KRAKEN_SPOT_GHIBLI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "JST": {
+        "symbols": [
+            "KRAKEN_SPOT_JST_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "K": {
+        "symbols": [
+            "KRAKEN_SPOT_K_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DOGINME": {
+        "symbols": [
+            "COINBASE_SPOT_DOGINME_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "GUN": {
+        "symbols": [
+            "KRAKEN_SPOT_GUN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "KEYCAT": {
+        "symbols": [
+            "COINBASE_SPOT_KEYCAT_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "USDD": {
+        "symbols": [
+            "KRAKEN_SPOT_USDD_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "EDGE": {
+        "symbols": [
+            "COINBASE_SPOT_EDGE_USD",
+            "KRAKEN_SPOT_EDGE_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "TITCOIN": {
+        "symbols": [
+            "KRAKEN_SPOT_TITCOIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SUN": {
+        "symbols": [
+            "KRAKEN_SPOT_SUN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "AR": {
+        "symbols": [
+            "KRAKEN_SPOT_AR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "WIN": {
+        "symbols": [
+            "KRAKEN_SPOT_WIN_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PROMPT": {
+        "symbols": [
+            "COINBASE_SPOT_PROMPT_USD",
+            "KRAKEN_SPOT_PROMPT_USD"
+        ],
+        "exchanges": [
+            "COINBASE",
+            "KRAKEN"
+        ]
+    },
+    "FHE": {
+        "symbols": [
+            "KRAKEN_SPOT_FHE_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "SSV": {
+        "symbols": [
+            "KRAKEN_SPOT_SSV_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "KERNEL": {
+        "symbols": [
+            "KRAKEN_SPOT_KERNEL_USD",
+            "COINBASE_SPOT_KERNEL_USD"
+        ],
+        "exchanges": [
+            "KRAKEN",
+            "COINBASE"
+        ]
+    },
+    "WCT": {
+        "symbols": [
+            "KRAKEN_SPOT_WCT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BABY": {
+        "symbols": [
+            "KRAKEN_SPOT_BABY_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ALCH": {
+        "symbols": [
+            "KRAKEN_SPOT_ALCH_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ARC": {
+        "symbols": [
+            "KRAKEN_SPOT_ARC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "HMSTR": {
+        "symbols": [
+            "KRAKEN_SPOT_HMSTR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ZORA": {
+        "symbols": [
+            "COINBASE_SPOT_ZORA_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "CLANKER": {
+        "symbols": [
+            "COINBASE_SPOT_CLANKER_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "INIT": {
+        "symbols": [
+            "KRAKEN_SPOT_INIT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PLUME": {
+        "symbols": [
+            "KRAKEN_SPOT_PLUME_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "DOLO": {
+        "symbols": [
+            "KRAKEN_SPOT_DOLO_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "ORDER": {
+        "symbols": [
+            "KRAKEN_SPOT_ORDER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "XMON": {
+        "symbols": [
+            "COINBASE_SPOT_XMON_USD"
+        ],
+        "exchanges": [
+            "COINBASE"
+        ]
+    },
+    "FLOKI8": {
+        "symbols": [
+            "BINANCEUS_SPOT_FLOKI8_USD"
+        ],
+        "exchanges": [
+            "BINANCEUS"
+        ]
+    },
+    "FRONT": {
+        "symbols": [
+            "KRAKEN_SPOT_FRONT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "HUNT": {
+        "symbols": [
+            "KRAKEN_SPOT_HUNT_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "OP2": {
+        "symbols": [
+            "KRAKEN_SPOT_OP2_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "MTA": {
+        "symbols": [
+            "KRAKEN_SPOT_MTA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "PAPER": {
+        "symbols": [
+            "KRAKEN_SPOT_PAPER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "INDI": {
+        "symbols": [
+            "KRAKEN_SPOT_INDI_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "VADER": {
+        "symbols": [
+            "KRAKEN_SPOT_VADER_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "HEGIC": {
+        "symbols": [
+            "KRAKEN_SPOT_HEGIC_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "BETA": {
+        "symbols": [
+            "KRAKEN_SPOT_BETA_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    },
+    "RADAR": {
+        "symbols": [
+            "KRAKEN_SPOT_RADAR_USD"
+        ],
+        "exchanges": [
+            "KRAKEN"
+        ]
+    }
+}

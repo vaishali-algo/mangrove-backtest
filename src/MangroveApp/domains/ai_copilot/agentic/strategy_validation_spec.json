@@ -1,0 +1,48 @@
+{
+  "title": "Preflight Validator Specification",
+  "version": "1.0",
+  "checks": [
+    { "id": "import_whitelist", "desc": "Only allowed imports present.", "allowed": ["from __future__ import annotations", "import pandas as pd", "from MangroveApp.domains.indicators.registry import RuleRegistry"] },
+    { "id": "decorator_present", "desc": "Function is decorated with @RuleRegistry.register and registry contains the name." },
+    { "id": "name_match", "desc": "Registered name equals function __name__ exactly." },
+    { "id": "signature_shape", "desc": "First param df: pd.DataFrame; remaining params explicit & typed; return annotation bool." },
+    { "id": "no_forbidden_patterns", "desc": "No print/logging/raise/assert/global/df mutation statements (writes).", "forbidden_snippets": ["print(", "logging.", "raise ", "assert ", "global ", "df[\"Close\"]=" , "os.", "sys.", "requests."] },
+    { "id": "insufficient_history_guard", "desc": "Function guards len(df) >= min_history (or 'need', where 'need' is the max of the parameters that determine bars required)." },
+    { "id": "returns_bool", "desc": "Returns strictly bool on valid tiny DataFrame call." },
+    { "id": "no_df_mutation", "desc": "Columns/index/shape unchanged before vs after call." },
+    { "id": "selftest_present", "desc": "__selftest__ attribute exists with keys df, kwargs, expect." },
+    { "id": "selftest_passes", "desc": "fn(df, **kwargs) == expect without raising." },
+    { "id": "meta_schema_valid", "desc": "META block conforms to meta schema from signal_spec.json." }
+  ],
+  "violation_codes": [
+    "import_whitelist_fail",
+    "decorator_missing",
+    "registration_name_mismatch",
+    "signature_invalid",
+    "forbidden_pattern_found",
+    "history_guard_missing",
+    "non_bool_return",
+    "df_mutated",
+    "selftest_missing",
+    "selftest_failed",
+    "meta_invalid"
+  ],
+  "result_schema": {
+    "type": "object",
+    "required": ["status", "violations"],
+    "properties": {
+      "status": { "type": "string", "enum": ["OK", "FAIL"] },
+      "violations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
